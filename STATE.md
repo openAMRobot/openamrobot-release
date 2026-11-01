@@ -110,3 +110,25 @@ candidate artifacts remain success-only. No source pins or checksums change.
 Checkout pins are consistent at v4.4.0; action comments record exact versions.
 Explicit Bash/pipefail rationale documented; always-run diagnostics and
 success-only candidate uploads retained. Source pins and lock unchanged.
+
+## Issue #10 release documentation state (12 December 2026)
+
+**v0.0.1 legacy compute label (documentation only):** The v0.0.1 release notes
+explicitly label their Raspberry Pi architecture as legacy. The development-cycle
+section names NVIDIA Jetson Orin NX 16 GB on a reComputer Robotics J401 carrier
+with NVMe as the 2.0 reference compute, following the existing decision register.
+
+This is a documentation correction to the top-level `release-metadata/RELEASE_NOTES.md`
+only. No source selections, release checksums, decision-register entries, hardware
+configuration or safety logic change. The historical v0.0.1 release archive is
+unchanged. Textual validation does not establish Jetson bring-up or release acceptance.
+
+**Packaging issue: nested rc.1 metadata files** — The release builder
+(`scripts/build_release.py`) copies only top-level files from `release-metadata/`
+into generated archives (line 52-53). The rc.1 metadata directory now contains
+nested version-specific documentation files (`release-metadata/v2.0.0-rc.1/*.md`)
+that are not copied into legacy package archives and become unavailable to users.
+Links from top-level files to these nested files must use permanent absolute URLs
+to GitHub releases or the hosted rc.1 artifact, not relative paths. The build
+script's metadata handling and link verification remain separate concerns requiring
+manual review and testing from a generated archive.
