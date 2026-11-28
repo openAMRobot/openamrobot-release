@@ -38,42 +38,23 @@ Four repositories get the annotated tag `v2.0.0-rc.1`: openamrobot-release at th
 ## Preflight (read-only; run before and after GO)
 
 ```sh
-set -u
-RELEASE_COMMIT=<commit from the owner's GO comment>
-tag_state() { # repo expected_commit -> prints absent | ok | WRONG:<sha> | ERROR:<reason>
-  out=$(gh api "repos/openAMRobot/$1/git/ref/tags/v2.0.0-rc.1" 2>&1); rc=$?
-  if [ $rc -ne 0 ]; then
-    case "$out" in *"HTTP 404"*|*"Not Found"*) echo absent ;; *) echo "ERROR:${out##*: }" ;; esac; return
-  fi
-  type=$(printf '%s' "$out" | jq -r .object.type); sha=$(printf '%s' "$out" | jq -r .object.sha)
-  if [ "$type" = tag ]; then sha=$(gh api "repos/openAMRobot/$1/git/tags/$sha" --jq .object.sha) || { echo "ERROR:annotated tag unreadable"; return; }; fi
-  [ "$sha" = "$2" ] && echo ok || echo "WRONG:$sha"
-}
-for x in "openamrobot-release $RELEASE_COMMIT" \
-         "openamrobot-manifest 9c8dec5a83adc55c49d5995f3f41f17e859322cb" \
-         "openamr-platform-sw 2ac40702deaf3533f9612a1e05d1ea9bb41b996c" \
-         "openamr-upperbody-sw 6687f65b8bd03f83ef6c38a7ddaf47eb3bfd18ac"; do
-  set -- $x
-  gh api "repos/openAMRobot/$1/commits/$2" --jq .sha >/dev/null || { echo "STOP: $1 $2 not found"; exit 1; }
-  echo "$1 $(tag_state "$1" "$2")"
-done
-gh api repos/openAMRobot/openamr-upperbody-sw/commits/dbdbc80662a9814a84d8cc569f5ecf081d4cf09d/status \
-  --jq '.statuses[]|select(.context=="license/cla").state'
-gh release view v2.0.0-rc.1 --repo openAMRobot/openamrobot-release >/dev/null 2>&1 && echo "release exists" || echo "release absent"
+python3 scripts/rc1_publication.py preflight --release-commit <full SHA from the owner's GO comment>
 ```
 
-Reading the result: `absent` means the tag can be created; `ok` means it exists at the right commit and is kept as it is; `WRONG:<sha>` stops publication, and the owner decides (a tag is never moved or overwritten silently); `ERROR` (authentication, permission, network) is not absence: stop and rerun.
+It prints one line per repository and ends with `PREFLIGHT PASS` (exit 0) or `PREFLIGHT FAIL` (exit 1). States: `absent` only when GitHub answers HTTP 404; `ok` when the annotated tag exists and peels to the expected commit; `WRONG:<sha>` for another commit or a lightweight tag; `ERROR:<reason>` for 401, 403, 5xx, network failures or an unexpected body, whatever the body text says. The release line is `absent`, `exists:draft`, `exists:published` or `ERROR`. Anything other than `absent` or `ok` for a tag, an `ERROR` for the release, or a contributor agreement state other than `success` fails the preflight. Offline tests: `tests/test_rc1_publication.py`.
 
 ## Sequence after GO
 
 1. Run the preflight with the release commit from the GO comment. Continue only if every line is `absent` or `ok` and the contributor agreement line is `success`.
 2. Put the archive and its `.sha256` sidecar in `./candidate/`: the release owner's verified download of the hosted artifact, or a rebuild from a clean checkout of the release commit (`python3 scripts/build_pinned_release.py --config release-config.rc1.json --output-dir candidate --cache-dir cache --fetch`; the builder writes both files). Then `(cd candidate && sha256sum -c OpenAMRobot-v2.0.0-rc.1-source.zip.sha256)` and compare with the SHA-256 and size above. Any other value: stop.
-3. For each repository whose state is `absent`, create and push the annotated tag at its commit:
+3. Tag each repository from a local clone that contains the commit, release repository included:
    ```sh
-   git -C <repo> tag -a v2.0.0-rc.1 <commit> -m "OpenAMRobot 2.0 Digital Twin rc.1"
-   git -C <repo> push origin refs/tags/v2.0.0-rc.1
+   python3 scripts/rc1_publication.py tag --repo openamr-platform-sw   --dir <clone> --commit 2ac40702deaf3533f9612a1e05d1ea9bb41b996c
+   python3 scripts/rc1_publication.py tag --repo openamr-upperbody-sw  --dir <clone> --commit 6687f65b8bd03f83ef6c38a7ddaf47eb3bfd18ac
+   python3 scripts/rc1_publication.py tag --repo openamrobot-manifest  --dir <clone> --commit 9c8dec5a83adc55c49d5995f3f41f17e859322cb
+   python3 scripts/rc1_publication.py tag --repo openamrobot-release   --dir <clone> --commit <release commit>
    ```
-   Then run the preflight again: all four lines must be `ok`.
+   Each call keeps a correct existing local annotated tag or creates it, stops on a wrong local tag, pushes only when the remote tag is `absent`, and ends with `remote ok`. After an interrupted push, run the same call again. Then run the preflight again: all four tags must be `ok`.
 4. Create the draft pre-release from a checkout of the release commit:
    ```sh
    gh release create v2.0.0-rc.1 --repo openAMRobot/openamrobot-release --verify-tag --prerelease --draft \
@@ -88,9 +69,9 @@ Reading the result: `absent` means the tag can be created; `ok` means it exists 
 
 ## Recovery from a partial failure
 
-Recovery always starts with the preflight; its four states decide the next step.
+Recovery always starts with the preflight; its states decide the next step.
 
-- `absent` after a failed push: repeat step 3 for that repository only.
+- `absent` after a failed push: rerun the `tag` call of step 3 for that repository; it reuses a correct local tag.
 - `ok`: nothing to do; existing correct tags are kept.
 - `WRONG:<sha>`: stop and report; the owner decides. Never move or delete a tag without that decision.
 - `ERROR`: not a tag state; fix access or network and rerun the preflight.
