@@ -125,6 +125,9 @@ class LocalTagTests(unittest.TestCase):
         d = self.dir = self.tmp.name
         env = ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid']
         subprocess.run(['git', 'init', '-q', d], check=True)
+        # A runner may have no global git identity; annotated tags need one.
+        subprocess.run(['git', '-C', d, 'config', 'user.name', 't'], check=True)
+        subprocess.run(['git', '-C', d, 'config', 'user.email', 't@example.invalid'], check=True)
         subprocess.run(['git', '-C', d, *env, 'commit', '-q', '--allow-empty', '-m', 'one'], check=True)
         self.c1 = subprocess.run(['git', '-C', d, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
         subprocess.run(['git', '-C', d, *env, 'commit', '-q', '--allow-empty', '-m', 'two'], check=True)
