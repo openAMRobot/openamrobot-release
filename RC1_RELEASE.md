@@ -3,9 +3,9 @@
 `release-config.rc1.json` locks a release-local snapshot in
 `manifests/v2.0.0-rc.1.repos`. Every repository uses a full commit SHA.
 The snapshot has 14 repositories. The configuration locks the manifest bytes
-and each source archive with SHA-256, and carries an `exclude` list of 32
-manufacturer files under `hardware/openamr-platform-hw` that are left out of
-the archive and named under `excluded` in `MANIFEST.json`.
+and each source archive with SHA-256, and carries an `exclude` list of 33
+files under `hardware/openamr-platform-hw` (32 manufacturer files and one
+damaged legacy CAD archive) that are left out of the archive and named under `excluded` in `MANIFEST.json`.
 
 The pins are the frozen rc.1 candidate of 26 November 2026: platform software
 and upper body software on their `release/2.0.0-rc.1` branches, the other
