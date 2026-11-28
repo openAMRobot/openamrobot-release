@@ -95,3 +95,17 @@ Hardware pin, 27 Nov 2026: `manifests/v2.0.0-rc.1.repos` pins openamr-platform-h
 Documentation pin, 28 Nov 2026: #18 merged as `066aaf4` (archive `e1b6226c...85c6`). Owner decision the same day: a confidential term must not be in any public source; the docs snapshot `852c32c` contained it in two scripts. openamrobot-docs #103 removed it (merged as `19d5d27`); openamrobot-manifest #27 pins docs `19d5d27`. This branch copies that manifest and regenerates the lock: only `manifest_sha256` and the docs source hash change; 32 exclusions kept. Two local builds, one with a verified fetch, are byte identical: SHA-256 `27ac1ff3ccee2711a8f6ea3233cd8d2f807229fcd343c717229c77c257ec7a7a`, 312,303,741 bytes, 3,058 files verified, 3,059 entries; the term occurs in no file. `e1b6226c` is no longer an acceptance value. Not published, not tagged.
 
 Legacy CAD exclusion, 28 Nov 2026: #21 merged as `2ad1614` (archive `27ac1ff3...7a7a`, post-merge run 46169466837). Independent review found that `mechanical/cad/SW17_3D_model/MMP.00.00.00.000_Multipurpose_mobile_platform.zip` in openamr-platform-hw has 74 unreadable members of 88. Owner decision: exclude that one file through `exclude.json`, keep it in the hardware repository, distribute updated mechanical CAD separately. The lock changes only in its `exclude` list (33 paths); no source hash or pin changes. Two local builds, one with a verified fetch, are byte identical: SHA-256 `a434ca37b0b0e17c9717cb29ddb06a853a0c5d491788f5bb8608d63c30a3750d`, 302,515,293 bytes, 3,057 files verified, 3,058 entries. Against `27ac1ff3` the only payload change is the removed CAD archive; `MANIFEST.json` gains it under `excluded` and `checksums.sha256` loses its line. No nested archive has unreadable members; the confidential term occurs in no file, nested archives included. Not published, not tagged.
+
+
+## Proposed harness rollout step (a), issue #11 (28 November 2026)
+
+Canonical shared rules v2 and repository-specific guidance are added to AGENTS.md;
+CLAUDE.md points only to that file. The local PR template keeps all organization
+headings at abb6451535d5152fa3a5df505fb39f2f1ed9b957 and preserves the existing
+repository contribution attestations, including institutional authorization. This is a Proposed
+rollout preparation, not a claim that the harness has been adopted or enforced.
+The caller remains unchanged at this stage. Subsequent pin, warn-only, enforce and
+ruleset changes each need the preceding reviewed stage merged and its evidence.
+Interfaces pilot acceptance by both CI and release owners is required before other
+repositories enable harness_warn or harness_checks. No exception or approval is invented.
+Issue #11 stays open until the staged rollout and required checks have been exercised.
