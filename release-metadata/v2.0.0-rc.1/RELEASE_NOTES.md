@@ -129,14 +129,19 @@ Machine-readable files: `manifests/v2.0.0-rc.1.repos` (all pins) and the lock `r
 Two independent fetch builds from the lock are byte identical:
 
 ```
-27ac1ff3ccee2711a8f6ea3233cd8d2f807229fcd343c717229c77c257ec7a7a  OpenAMRobot-v2.0.0-rc.1-source.zip  (312303741 bytes, 3058 files verified)
+a434ca37b0b0e17c9717cb29ddb06a853a0c5d491788f5bb8608d63c30a3750d  OpenAMRobot-v2.0.0-rc.1-source.zip  (302515293 bytes, 3057 files verified)
 ```
 
-The hosted `Pinned rc.1 release` workflow reproduces the same bytes (the hosted run on the final head of #21, recorded on that pull request), and the downloaded artifact is verified independently by the release owner. The earlier value `e1b6226c...85c6` described an archive whose documentation snapshot (docs `852c32c`) was replaced on 28 November 2026 and is not an acceptance value. The published asset is the hosted artifact; its checksum is the one that counts. Only the source archive is reproducible; no compiled binaries are claimed. Inside the archive: `MANIFEST.json` (repositories, commits, source hashes, excluded files), `release.repos` and `checksums.sha256` covering every other file.
+The hosted `Pinned rc.1 release` workflow on the release commit reproduces the same bytes, and the release owner verifies the downloaded artifact independently; both are recorded on the release pull request. Earlier values are not acceptance values: `e1b6226c...85c6` (documentation snapshot `852c32c`, replaced on 28 November 2026) and `27ac1ff3...7a7a` (contained the damaged legacy CAD archive named below). The published asset is the hosted artifact; its checksum is the one that counts. Only the source archive is reproducible; no compiled binaries are claimed. Inside the archive: `MANIFEST.json` (repositories, commits, source hashes, excluded files), `release.repos` and `checksums.sha256` covering every other file.
 
 Which file to use: to run the Digital Twin, do not download the archive; use the supported profile in `openamrobot-manifest` as described above. The archive is the complete source record of the release.
 
-Left out of the archive: 32 manufacturer files (25 datasheets and 7 other vendor files) under `hardware/openamr-platform-hw`, for which no redistribution right is documented. They are listed under `excluded` in `MANIFEST.json`. This is a packaging decision only; it says nothing about files hosted elsewhere.
+Left out of the archive, all under `hardware/openamr-platform-hw` and listed under `excluded` in `MANIFEST.json` (33 files):
+
+- 32 manufacturer files (25 datasheets and 7 other vendor files), for which no redistribution right is documented.
+- The legacy SolidWorks archive `mechanical/cad/SW17_3D_model/MMP.00.00.00.000_Multipurpose_mobile_platform.zip`: 74 of its 88 members cannot be decompressed. It stays unchanged in the hardware repository. Updated mechanical CAD for 2.0 is distributed separately and is not part of rc.1. The STEP full assembly, the BOM (Issue 7.15) and the battery guide (rev18.11) remain in the archive.
+
+These are packaging decisions only; they say nothing about files hosted elsewhere.
 
 | Path | Repository | Commit |
 |---|---|---|
