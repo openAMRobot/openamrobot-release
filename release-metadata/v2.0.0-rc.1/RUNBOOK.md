@@ -1,6 +1,6 @@
 # v2.0.0-rc.1 preparation and publication runbook
 
-> **Status, 28 November 2026.** Sections 1 to 6 are the history of the integration (manifest #23 merged as `68ccce3`, #26 as `24e903d`, #18 as `066aaf4`). The current preconditions, tag targets and publication steps are in `PUBLICATION.md`. The archive value in this file, `e1b6226c...85c6`, was replaced on 28 November by `27ac1ff3...7a7a` (docs pin `19d5d27`). Section 7 (release commands) still applies.
+> **Status, 28 November 2026.** This file is the history of the integration (manifest #23 merged as `68ccce3`, #26 as `24e903d`, #27 as `9c8dec5`; release #18 as `066aaf4`, #21 as `2ad1614`). Archive values in it are superseded; the current values, preconditions, tag targets and publication steps are only in `PUBLICATION.md`.
 
 Updated 25 November 2026. Parent release #18 head: bcaef5109260411764aee91ed5eca01d609e4810.
 This supersedes the historical Monday runbook. Work only in existing manifest #23
@@ -132,33 +132,7 @@ verified, 312,147,032 bytes, SHA-256
 0 of 32 excluded files present. The hosted artifact is the one to publish, not
 the local one.
 
-Remaining order, each step a human decision:
+Publication steps, tag targets, preflight and recovery are in `PUBLICATION.md`, the one canonical procedure. The earlier commands of this section, which targeted the merge commit of #18, are superseded and removed.
 
-1. The manifest maintainer reviews and merges openamrobot-manifest #23.
-2. Rerun `Pinned rc.1 release` on the head of #18 (parity then reads manifest
-   main). Download the artifact `OpenAMRobot-v2.0.0-rc.1-candidate` and confirm
-   its SHA-256 sidecar.
-3. The release owner reviews and merges #18.
-4. The owner gives the release decision.
-
-Only after step 4, from a clean checkout of this repository at the merge commit
-of #18, with the artifact of step 2 in `./candidate/` (no rebuild):
-
-```sh
-(cd candidate && sha256sum -c OpenAMRobot-v2.0.0-rc.1-source.zip.sha256)
-gh release create v2.0.0-rc.1 --repo openAMRobot/openamrobot-release \
-  --target <merge commit of #18> --prerelease --draft \
-  --title "OpenAMRobot 2.0 rc.1: Digital Twin" \
-  --notes-file release-metadata/v2.0.0-rc.1/RELEASE_NOTES.md \
-  candidate/OpenAMRobot-v2.0.0-rc.1-source.zip \
-  candidate/OpenAMRobot-v2.0.0-rc.1-source.zip.sha256 \
-  manifests/v2.0.0-rc.1.repos release-config.rc1.json
-```
-
-Check the draft, download the assets again and verify the checksum, then
-`gh release edit v2.0.0-rc.1 --repo openAMRobot/openamrobot-release --draft=false`.
-Component tags `v2.0.0-rc.1` are navigation aids and go on exactly the commits
-in `MANIFEST.json`, platform-sw and upperbody-sw first. The supported install
-profile `v2.0.0-rc.1-digital-twin.repos` is published from the manifest
-repository at the tag `v2.0.0-rc.1` there. No workflow in this repository creates
+No workflow in this repository creates
 a tag or a release; every workflow has `contents: read`.
