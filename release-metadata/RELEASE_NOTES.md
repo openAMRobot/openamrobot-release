@@ -1,4 +1,9 @@
-# OpenAMRobot v0.0.1 — Release Notes
+# OpenAMRobot v0.0.1 — Historical Release Notes
+
+> Historical v0.0.1 / legacy architecture. These notes preserve that frozen
+> package and its plans at the time; they do not define the OpenAMRobot 2.0
+> reference compute. See [the rc.1 notes](v2.0.0-rc.1/RELEASE_NOTES.md) for the
+> separate 2.0 Digital Twin release scope.
 
 ## First public product release
 
@@ -31,11 +36,7 @@ This release provides one frozen package containing the distributed OpenAMRobot 
 - Maps, telemetry, diagnostics, and camera streaming
 - Voice and large-language-model command workflow
 
-## Planned next development cycle
-
-The 2.0 reference compute is NVIDIA Jetson Orin NX 16 GB on a reComputer
-Robotics J401 carrier with NVMe. The legacy v0.0.1 hardware described above
-is historical and does not define the supported 2.0 compute configuration.
+## Historical next-development-cycle plan
 
 During the next two months, the project plans to:
 
