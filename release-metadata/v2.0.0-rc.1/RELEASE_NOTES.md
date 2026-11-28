@@ -19,19 +19,19 @@ One profile is supported and tested: ROS 2 Jazzy on Ubuntu 24.04, Gazebo Harmoni
 - Navigation with Nav2; arm planning with MoveIt 2; lift and arm control through ros2_control.
 - Software in the loop on virtual CAN for the base, the lift and the arm drivers (emulated devices).
 - RViz configuration `build1.rviz` for the full profile.
-- Baseline 1 whole-robot mission in simulation: drive to the station, authorize and raise the lift, reach, grasp, and retreat from the station (turn and 0.30 m forward). 8 phases. It is supported with the failures listed under Qualification evidence.
+- Baseline 1 sequential whole-robot mission in simulation: drive to the station, authorize and raise the lift, reach, grasp, and retreat from the station (turn and 0.30 m forward). 8 phases. It is supported with the failures listed under Qualification evidence.
 - A reproducible source archive and a clean install procedure for the profile above.
 
 Install the supported profile from `openamrobot-manifest`: `releases/v2.0.0-rc.1-digital-twin.repos` with `tools/bootstrap_digital_twin.sh`. It imports six repositories at the commits below, installs the pinned Gazebo packages, builds, and prints the launch commands.
 
 ## Get started
 
-1. Read the documentation section "OpenAMRobot 2.0 rc.1 Digital Twin" on https://docs.openamrobot.ai/ (system requirements, installation, quick start, RViz guide, demonstrations, troubleshooting). The section is in review in `openamrobot-docs` at the time of writing.
-2. For a **pre-publication Candidate 2 verification installation** (not the final released installation), use the pinned verification checkout below. It must be checked out **before** running bootstrap:
+1. Start with the documentation section "OpenAMRobot 2.0 rc.1 Digital Twin", page Start here, on https://docs.openamrobot.ai/ (requirements, installation, quick start, RViz guide, demonstrations, troubleshooting).
+2. Install the supported profile from openamrobot-manifest at commit `9c8dec5a83adc55c49d5995f3f41f17e859322cb`, tagged `v2.0.0-rc.1`. Check out that commit **before** running the bootstrap script:
 
    ```bash
    git clone https://github.com/openAMRobot/openamrobot-manifest.git
-   git -C openamrobot-manifest checkout 24e903d951ea404d3fd8d7ce04353673382de2e4
+   git -C openamrobot-manifest checkout 9c8dec5a83adc55c49d5995f3f41f17e859322cb
    bash openamrobot-manifest/tools/bootstrap_digital_twin.sh "$HOME/oamr_dt_ws"
    source /opt/ros/jazzy/setup.bash
    source "$HOME/oamr_dt_ws/install/setup.bash"
@@ -40,7 +40,7 @@ Install the supported profile from `openamrobot-manifest`: `releases/v2.0.0-rc.1
    ros2 launch openamrobot_build1_scene build1.launch.py profile:=fast rviz:=true
    ```
 
-   This checkout is manifest `main` after PR #26 (hardware pin; #23 was merged as `68ccce3` with the earlier hardware pin). The clean install passed in 2 of 2 fresh environments on this exact commit ([run 46030163636](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/46030163636)). Replace this preview instruction with the immutable published manifest revision before the release is tagged.
+   The supported profile at this commit is byte-identical to manifest `24e903d`, on which the clean install passed in 2 of 2 fresh environments ([run 46030163636](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/46030163636)). The commit only changes the documentation pin of the full source inventory.
 3. In a second terminal run the first demonstration: `ros2 run openamrobot_build1_scene run_scenario.py scn01_drive`.
 
 No physical hardware is needed. No GPU was used in the automated tests (headless software rendering); requirements for a desktop session have not been measured.
@@ -114,6 +114,10 @@ Cancel stops the base under control (0.12 s and 0.012 m in the traced run, goal 
 13. **Firmware.** No firmware image has been flashed on 2.0 hardware. The simulated mission uses host and emulator stand-ins; the safety state machine, drive enable, lift-permit producer and micro-ROS link are not implemented in the STM32H723 code.
 14. **Timing-sensitive platform test.** `sil-tests` in platform-sw can fail on a slow runner (platform-sw #198).
 
+## Next: rc.2 (proposed)
+
+The proposed rc.2 plan, with an issue and an acceptance criterion per item, is on the documentation page "Roadmap and rc.2 plan (proposed)" (https://docs.openamrobot.ai/reference/openamrobot-2/digital-twin/rc1/roadmap/). It is not committed until the owners accept each item, and it is not a condition of rc.1.
+
 ## Safety statement
 
 Simulation, software in the loop, emulators, fixtures and CI results are development evidence. They are not physical, electrical or safety acceptance, and functional telemetry, watchdogs and status displays are never safety evidence. There is no physical motion of 2.0 hardware until the bench gates are recorded, with wheels off the ground first and the hardwired stop chain tested on its own record. This is a research-grade pre-release, not certified for industrial, medical, safety-critical or unsupervised use.
@@ -125,10 +129,10 @@ Machine-readable files: `manifests/v2.0.0-rc.1.repos` (all pins) and the lock `r
 Two independent fetch builds from the lock are byte identical:
 
 ```
-e1b6226c29ecddcf3ecc89833cd8f2fa2ad2fd1708e29c1ac5e24e98a13d85c6  OpenAMRobot-v2.0.0-rc.1-source.zip  (312147032 bytes, 3042 files verified)
+27ac1ff3ccee2711a8f6ea3233cd8d2f807229fcd343c717229c77c257ec7a7a  OpenAMRobot-v2.0.0-rc.1-source.zip  (312303741 bytes, 3058 files verified)
 ```
 
-The hosted `Pinned rc.1 release` workflow reproduced the same bytes ([run 46030504263](https://github.com/openAMRobot/openamrobot-release/actions/runs/46030504263)), and the downloaded artifact was verified independently. The published asset is the hosted artifact; its checksum is the one that counts. Only the source archive is reproducible; no compiled binaries are claimed. Inside the archive: `MANIFEST.json` (repositories, commits, source hashes, excluded files), `release.repos` and `checksums.sha256` covering every other file.
+The hosted `Pinned rc.1 release` workflow reproduces the same bytes (the hosted run on the final head of #21, recorded on that pull request), and the downloaded artifact is verified independently by the release owner. The earlier value `e1b6226c...85c6` described an archive whose documentation snapshot (docs `852c32c`) was replaced on 28 November 2026 and is not an acceptance value. The published asset is the hosted artifact; its checksum is the one that counts. Only the source archive is reproducible; no compiled binaries are claimed. Inside the archive: `MANIFEST.json` (repositories, commits, source hashes, excluded files), `release.repos` and `checksums.sha256` covering every other file.
 
 Which file to use: to run the Digital Twin, do not download the archive; use the supported profile in `openamrobot-manifest` as described above. The archive is the complete source record of the release.
 
@@ -147,7 +151,7 @@ Left out of the archive: 32 manufacturer files (25 datasheets and 7 other vendor
 | hardware/openamr-platform-hw | openAMRobot/openamr-platform-hw | bf9fefa0250e4e59d4de4e634461d30689944357 |
 | hardware/openamr-upperbody-hw | openAMRobot/openamr-upperbody-hw | e760126b2b79611e0a915ab2bc11e15afb22cd8b |
 | ui/openamrobot-ui | openAMRobot/openamrobot-ui | 2cf917950adef411bbdc54381865ea137c7b2e26 |
-| docs/openamrobot-docs | openAMRobot/openamrobot-docs | 852c32c2b77fadbd119b1cc8c8fa5f629df5fbd2 |
+| docs/openamrobot-docs | openAMRobot/openamrobot-docs | 19d5d2763699380507ed186dad94986570328518 |
 | src/sllidar_ros2 | Slamtec/sllidar_ros2 | 34300099fadfc772965962dec837bf436706188f |
 | src/micro_ros_agent | micro-ROS/micro-ROS-Agent | 7c932329ad5591ef23942ef1962534258c16b000 |
 

@@ -1,5 +1,7 @@
 # v2.0.0-rc.1 preparation and publication runbook
 
+> **Status, 28 November 2026.** Sections 1 to 6 are the history of the integration (manifest #23 merged as `68ccce3`, #26 as `24e903d`, #18 as `066aaf4`). The current preconditions, tag targets and publication steps are in `PUBLICATION.md`. The archive value in this file, `e1b6226c...85c6`, was replaced on 28 November by `27ac1ff3...7a7a` (docs pin `19d5d27`). Section 7 (release commands) still applies.
+
 Updated 25 November 2026. Parent release #18 head: bcaef5109260411764aee91ed5eca01d609e4810.
 This supersedes the historical Monday runbook. Work only in existing manifest #23
 and release #18. No new PR, tag or GitHub Release, including a draft release,

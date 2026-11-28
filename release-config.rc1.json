@@ -5,7 +5,7 @@
     "status": "candidate snapshot; not release acceptance"
   },
   "manifest": "manifests/v2.0.0-rc.1.repos",
-  "manifest_sha256": "ba1cd401c030d0b2a6c8fd6c2201dd9fc03505e8a2690f9550e9ad04cfb72237",
+  "manifest_sha256": "55795fbfe0896951f575a20f8b8fc2b93d4ebe3eafd1dbab67e531a7347a0c7d",
   "sources": {
     "src/openamrobot-interfaces": "2774943993a39181bf4d721001f08d345e3984bc865b1ae76650b32bb07d7725",
     "src/openamrobot-comm": "63f880a6f3d80980e9cb896867d29ec36d0238f1630bcf7136e4ff8797df0434",
@@ -18,7 +18,7 @@
     "hardware/openamr-platform-hw": "7387db6248b1329b1b8ad792867f1c53dfcd7794a1cf1475ca80d8e1fe141ddc",
     "hardware/openamr-upperbody-hw": "972d1b1490d454281073202fd17ed4fd806613e545bcbc3781aac4d081b1c77b",
     "ui/openamrobot-ui": "17cfba3ee9e996cd195a0e3f924d2872f68761427cbd249790a0931f3bbdedc0",
-    "docs/openamrobot-docs": "533e6d63d90d4f7ada3c3b36f269d70779a1c7c1e1330d22977ee6c1a0263a1f",
+    "docs/openamrobot-docs": "94edc7a4ca344f379f5a571bfe3ac9be4ffea5c8b247ee60943fd7f4fb02691b",
     "src/sllidar_ros2": "970b3978319bd95318d1d074de931d75283b36e96982d5c07cd59f43ac934bb7",
     "src/micro_ros_agent": "81c1ff84991841682efd4beab8fe826b9164a3527c24a10d257d2e6fce18bc55"
   },
