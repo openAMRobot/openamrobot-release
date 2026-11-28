@@ -64,8 +64,11 @@ def remote_tag_state(get, repo, expected):
     if status != 200:
         return f'ERROR:HTTP {status}' if status else 'ERROR:no response'
     ref = _json(body)
-    obj = (ref or {}).get('object') if isinstance(ref, dict) else None
-    if not obj or not SHA_RX.match(str(obj.get('sha', ''))) or obj.get('type') not in ('tag', 'commit'):
+    if not isinstance(ref, dict) or ref.get('ref') != f'refs/tags/{TAG}':
+        return 'ERROR:unexpected ref body'
+    obj = ref.get('object')
+    if (not isinstance(obj, dict) or not SHA_RX.fullmatch(str(obj.get('sha', '')))
+            or obj.get('type') not in ('tag', 'commit')):
         return 'ERROR:unexpected ref body'
     if obj['type'] == 'commit':
         return f'WRONG:lightweight tag at {obj["sha"]}'
@@ -74,7 +77,8 @@ def remote_tag_state(get, repo, expected):
         return f'ERROR:annotated tag HTTP {status}' if status else 'ERROR:no response'
     tag = _json(body)
     target = (tag or {}).get('object') if isinstance(tag, dict) else None
-    if not target or target.get('type') != 'commit' or not SHA_RX.match(str(target.get('sha', ''))):
+    if (not isinstance(target, dict) or target.get('type') != 'commit'
+            or not SHA_RX.fullmatch(str(target.get('sha', '')))):
         return 'ERROR:unexpected tag body'
     return 'ok' if target['sha'] == expected else f'WRONG:{target["sha"]}'
 
@@ -86,7 +90,8 @@ def release_state(get):
     if status != 200:
         return f'ERROR:HTTP {status}' if status else 'ERROR:no response'
     rel = _json(body)
-    if not isinstance(rel, dict) or rel.get('tag_name') != TAG:
+    if (not isinstance(rel, dict) or rel.get('tag_name') != TAG
+            or not isinstance(rel.get('draft'), bool)):
         return 'ERROR:unexpected release body'
     return 'exists:' + ('draft' if rel.get('draft') else 'published')
 

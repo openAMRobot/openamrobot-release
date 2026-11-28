@@ -64,6 +64,23 @@ class RemoteStateTests(unittest.TestCase):
     def test_malformed_body_is_error(self):
         self.assertTrue(self.state(200, 'not json').startswith('ERROR'))
 
+    def test_unexpected_ref_name_fails_preflight(self):
+        for ref in (None, 'refs/tags/some-other-tag'):
+            with self.subTest(ref=ref):
+                body = json.loads(ref_body(TAG_OBJ))
+                if ref is None:
+                    del body['ref']
+                else:
+                    body['ref'] = ref
+                gh = FakeGitHub({
+                    'git/ref/tags': (200, json.dumps(body)),
+                    'git/tags/': (200, tag_body(TARGETS_PLATFORM)),
+                })
+                code, lines = run_preflight(gh)
+                self.assertEqual(code, 1)
+                self.assertIn('openamr-platform-sw ERROR:unexpected ref body', lines)
+                self.assertIn('PREFLIGHT FAIL', lines)
+
     def test_correct_remote_annotated_tag_is_ok(self):
         gh = FakeGitHub({'git/ref/tags': (200, ref_body(TAG_OBJ)), 'git/tags/': (200, tag_body(TARGETS_PLATFORM))})
         self.assertEqual(pub.remote_tag_state(gh, 'openamr-platform-sw', TARGETS_PLATFORM), 'ok')
@@ -104,6 +121,17 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(pub.release_state(lambda p: (404, '{}')), 'absent')
         body = json.dumps({'tag_name': pub.TAG, 'draft': True})
         self.assertEqual(pub.release_state(lambda p: (200, body)), 'exists:draft')
+        body = json.dumps({'tag_name': pub.TAG, 'draft': False})
+        self.assertEqual(pub.release_state(lambda p: (200, body)), 'exists:published')
+
+    def test_missing_or_non_boolean_draft_fails_preflight(self):
+        for extra_fields in ({}, {'draft': 'false'}, {'draft': 0}, {'draft': None}):
+            with self.subTest(extra_fields=extra_fields):
+                body = json.dumps({'tag_name': pub.TAG, **extra_fields})
+                code, lines = run_preflight(FakeGitHub({'releases/tags': (200, body)}))
+                self.assertEqual(code, 1)
+                self.assertIn('release ERROR:unexpected release body', lines)
+                self.assertIn('PREFLIGHT FAIL', lines)
 
     def test_network_error_on_commit_fails_closed(self):
         code, lines = run_preflight(FakeGitHub({f'commits/{REL}': (None, '')}))
