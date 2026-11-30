@@ -1,4 +1,9 @@
-# OpenAMRobot v0.0.1 — Release Notes
+# OpenAMRobot v0.0.1 — Historical Release Notes
+
+> Historical v0.0.1 / legacy architecture. These notes preserve that frozen
+> package and its plans at the time; they do not define the OpenAMRobot 2.0
+> reference compute. See [the rc.1 notes](v2.0.0-rc.1/RELEASE_NOTES.md) for the
+> separate 2.0 Digital Twin release scope.
 
 ## First public product release
 
@@ -8,7 +13,7 @@ This release provides one frozen package containing the distributed OpenAMRobot 
 
 - Differential-drive mobile platform
 - Laser-cut and bent sheet-metal chassis
-- Raspberry Pi 5 and Teensy 4.0 architecture
+- Legacy v0.0.1 architecture: Raspberry Pi 5 and Teensy 4.0
 - LiDAR, IMU, and wheel encoders
 - CAD, drawings, manufacturing files, BOM, wiring, datasheets, and safety documentation
 
@@ -31,7 +36,7 @@ This release provides one frozen package containing the distributed OpenAMRobot 
 - Maps, telemetry, diagnostics, and camera streaming
 - Voice and large-language-model command workflow
 
-## Planned next development cycle
+## Historical next-development-cycle plan
 
 During the next two months, the project plans to:
 
