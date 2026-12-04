@@ -95,3 +95,30 @@ Hardware pin, 27 Nov 2026: `manifests/v2.0.0-rc.1.repos` pins openamr-platform-h
 Documentation pin, 28 Nov 2026: #18 merged as `066aaf4` (archive `e1b6226c...85c6`). Owner decision the same day: a confidential term must not be in any public source; the docs snapshot `852c32c` contained it in two scripts. openamrobot-docs #103 removed it (merged as `19d5d27`); openamrobot-manifest #27 pins docs `19d5d27`. This branch copies that manifest and regenerates the lock: only `manifest_sha256` and the docs source hash change; 32 exclusions kept. Two local builds, one with a verified fetch, are byte identical: SHA-256 `27ac1ff3ccee2711a8f6ea3233cd8d2f807229fcd343c717229c77c257ec7a7a`, 312,303,741 bytes, 3,058 files verified, 3,059 entries; the term occurs in no file. `e1b6226c` is no longer an acceptance value. Not published, not tagged.
 
 Legacy CAD exclusion, 28 Nov 2026: #21 merged as `2ad1614` (archive `27ac1ff3...7a7a`, post-merge run 46169466837). Independent review found that `mechanical/cad/SW17_3D_model/MMP.00.00.00.000_Multipurpose_mobile_platform.zip` in openamr-platform-hw has 74 unreadable members of 88. Owner decision: exclude that one file through `exclude.json`, keep it in the hardware repository, distribute updated mechanical CAD separately. The lock changes only in its `exclude` list (33 paths); no source hash or pin changes. Two local builds, one with a verified fetch, are byte identical: SHA-256 `a434ca37b0b0e17c9717cb29ddb06a853a0c5d491788f5bb8608d63c30a3750d`, 302,515,293 bytes, 3,057 files verified, 3,058 entries. Against `27ac1ff3` the only payload change is the removed CAD archive; `MANIFEST.json` gains it under `excluded` and `checksums.sha256` loses its line. No nested archive has unreadable members; the confidential term occurs in no file, nested archives included. Not published, not tagged.
+
+Separate interfaces-repin preparation (2026-11-01): the source-free navigation
+consumer now takes an explicit package version and contract from its manifest.
+A test-only fixture checks interfaces PR #28 head 1194346 with contract 2 and
+its existing 0.0.0 package version; it is not an approved release selection.
+Contract-1 regression validation remains active. Release pins/checksums stay
+unchanged. Repinning waits for author DCO correction, approved package versions,
+consumer acceptance and an accepted source commit. Platform-sw #73 still has
+requested changes. Local Docker is unavailable; hosted checks supply builds.
+
+2026-11-04: refresh only the unmerged test fixture to interfaces #28 head
+119434654f910ba9932f4f6663423952aee5f821. Its package versions remain
+0.0.0; DCO still needs author action and no release-version approval is
+recorded. Upperbody #14 merged at 41ff4ea; full Gate A acceptance remains
+required before the separate four-component pin refresh.
+
+2026-11-09: test-only fixture targets fbb7b3f and explicitly checks the
+additional MapIdentity generated type (13 navigation messages total). This
+checks installation/serialization, not acceptance of proposed contract #34.
+The stale compatibility snapshot fix is offered to the author in
+skunal3318/openamrobot-interfaces#1; DCO/version/consumer decisions remain open.
+
+2026-11-09 P2 review fix: preflight and installed verifier share one unique
+message inventory. Extras cannot repeat baseline names or contract-2
+SiteConfigStatus. Consumer evidence lists verified names; counts come from
+that checked list. Negative overlap controls and positive MapIdentity control
+pass; 44 local tests pass. Draft and release/contract acceptance gates remain.
