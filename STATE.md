@@ -95,3 +95,14 @@ Hardware pin, 27 Nov 2026: `manifests/v2.0.0-rc.1.repos` pins openamr-platform-h
 Documentation pin, 28 Nov 2026: #18 merged as `066aaf4` (archive `e1b6226c...85c6`). Owner decision the same day: a confidential term must not be in any public source; the docs snapshot `852c32c` contained it in two scripts. openamrobot-docs #103 removed it (merged as `19d5d27`); openamrobot-manifest #27 pins docs `19d5d27`. This branch copies that manifest and regenerates the lock: only `manifest_sha256` and the docs source hash change; 32 exclusions kept. Two local builds, one with a verified fetch, are byte identical: SHA-256 `27ac1ff3ccee2711a8f6ea3233cd8d2f807229fcd343c717229c77c257ec7a7a`, 312,303,741 bytes, 3,058 files verified, 3,059 entries; the term occurs in no file. `e1b6226c` is no longer an acceptance value. Not published, not tagged.
 
 Legacy CAD exclusion, 28 Nov 2026: #21 merged as `2ad1614` (archive `27ac1ff3...7a7a`, post-merge run 46169466837). Independent review found that `mechanical/cad/SW17_3D_model/MMP.00.00.00.000_Multipurpose_mobile_platform.zip` in openamr-platform-hw has 74 unreadable members of 88. Owner decision: exclude that one file through `exclude.json`, keep it in the hardware repository, distribute updated mechanical CAD separately. The lock changes only in its `exclude` list (33 paths); no source hash or pin changes. Two local builds, one with a verified fetch, are byte identical: SHA-256 `a434ca37b0b0e17c9717cb29ddb06a853a0c5d491788f5bb8608d63c30a3750d`, 302,515,293 bytes, 3,057 files verified, 3,058 entries. Against `27ac1ff3` the only payload change is the removed CAD archive; `MANIFEST.json` gains it under `excluded` and `checksums.sha256` loses its line. No nested archive has unreadable members; the confidential term occurs in no file, nested archives included. Not published, not tagged.
+
+CI hardening follow-up (2026-10-31): remaining third-party action tags in
+the candidate and legacy build workflows are replaced by verified commit
+SHAs. Build/test command output is retained by an always-run diagnostics
+upload. Bash pipefail preserves command failures through tee. Successful
+candidate artifacts remain success-only. No source pins or checksums change.
+
+2026-11-25: CI hardening rebased onto main 438acdf after builder #12 merged.
+Checkout pins are consistent at v4.4.0; action comments record exact versions.
+Explicit Bash/pipefail rationale documented; always-run diagnostics and
+success-only candidate uploads retained. Source pins and lock unchanged.
