@@ -1,14 +1,14 @@
-Gate,Owner,Due,Candidate ref or digest,Status,Existing evidence,Acceptance
-Firmware host tests,Regression lead,2026-12-08,,Pending,,Both firmware builds and negative cases run in CI with nonzero test counts
-Firmware SIL,Firmware lead,2026-12-11,,Pending,,Both exact binaries run forward turn stop CAN-loss and stale-command cases in Renode
-Navigation,Navigation lead,2026-12-11,,Pending,,Motion limits arbitration and localization evidence for ENG-06
-Operator UI,UI lead,2026-12-11,,Pending,https://github.com/openAMRobot/openamrobot-ui/actions/runs/46933322702,Test command authority link loss stale and UNKNOWN on exact candidate
-Manipulation,Manipulation lead,2026-12-11,,Pending,https://github.com/openAMRobot/openamrobot-ui/pull/77,STOWED/CARRY and ArmStatus contract tests
-Gazebo,Twin integration lead,2026-12-16,,Pending,https://github.com/openAMRobot/openamrobot-ui/actions/runs/46933322702,Three full regressions and ten successful starts out of ten
-MuJoCo and Isaac Sim,Simulator parity lead,2026-12-16,,Pending,,Parity report and one recorded GPU run
-Hardware design,Hardware design lead,2026-12-16,,Pending,,Evans and Cuma review and public package excludes prices
-Regression and freeze,Regression lead,2026-12-16,,Pending,,Exact candidate pins and full ENG-07 regression with mandatory tests executed
-Documentation,Documentation lead,2026-12-16,,Pending,,Install operation architecture tutorials photos and video reviewed
-Independent clean install,Installer to confirm,2026-12-17,,Pending,,Written clean-machine log against exact candidate
-Whole archive,Archive acceptance owner,2026-12-17,,Pending,,Independent acceptance of exact archive digest
-Release decision,Release authority,2026-12-18,,Pending,,Every gate passes or its feature is explicitly deferred
+Gate,Owner,Due,Candidate ref or digest,Status,Existing evidence,Acceptance,Candidate receipt location
+Firmware host tests,Regression lead,2026-12-08,,Pending,,Both firmware builds and negative cases run in CI with nonzero test counts,Firmware PR host-test CI run and test-count artifact
+Firmware SIL,Firmware lead,2026-12-11,,Pending,,Both exact binaries run forward turn stop CAN-loss and stale-command cases in Renode,Firmware PR Renode job and binary manifest
+Navigation,Navigation lead,2026-12-11,,Pending,,Motion limits arbitration and localization evidence for ENG-06,Navigation ENG-06 report and exact-candidate CI run
+Operator UI,UI lead,2026-12-11,,Pending,https://github.com/openAMRobot/openamrobot-ui/actions/runs/46933322702,Test command authority link loss stale and UNKNOWN on exact candidate,UI candidate workflow and browser/ROS evidence artifacts
+Manipulation,Manipulation lead,2026-12-11,,Pending,https://github.com/openAMRobot/openamrobot-ui/pull/77,STOWED/CARRY and ArmStatus contract tests,Manipulation PR contract and runtime integration artifacts
+Gazebo,Twin integration lead,2026-12-16,,Pending,https://github.com/openAMRobot/openamrobot-ui/actions/runs/46933322702,Three full regressions and ten successful starts out of ten,Twin candidate workflow artifacts and start ledger
+MuJoCo and Isaac Sim,Simulator parity lead,2026-12-16,,Pending,,Parity report and one recorded GPU run,Simulator parity report and GPU run artifact
+Hardware design,Hardware design lead,2026-12-16,,Pending,,Evans and Cuma review and public package excludes prices,Hardware package review record and public inventory
+Regression and freeze,Regression lead,2026-12-16,,Pending,,Exact candidate pins and full ENG-07 regression with mandatory tests executed,Release qualification PR candidate pin list and ENG-07 report
+Documentation,Documentation lead,2026-12-16,,Pending,,Install operation architecture tutorials photos and video reviewed,Documentation review PR and reviewed media inventory
+Independent clean install,Installer to confirm,2026-12-17,,Pending,,Written clean-machine log against exact candidate,Release qualification PR independent installer receipt
+Whole archive,Archive acceptance owner,2026-12-17,,Pending,,Independent acceptance of exact archive digest,Release qualification PR independent archive receipt
+Release decision,Release authority,2026-12-18,,Pending,,Every gate passes or its feature is explicitly deferred,Release qualification PR final decision and deferral register

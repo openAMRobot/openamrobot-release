@@ -99,3 +99,5 @@ Legacy CAD exclusion, 28 Nov 2026: #21 merged as `2ad1614` (archive `27ac1ff3...
 ## RC.2 qualification preparation (3 December 2026)
 
 The draft runbook and gate checklist are in [docs/rc2-qualification](docs/rc2-qualification/README.md). Existing UI runs are rehearsal evidence on the listed revisions. Candidate pins, independent install, archive acceptance and publication remain pending.
+
+4 December: the RC.2 handoff records the proposed 11 December code-freeze dispositions, candidate evidence locations, documentation and media review findings, and the independent install, archive and final QA receipt requirements. Candidate gate results remain pending.
