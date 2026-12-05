@@ -12,7 +12,7 @@ Record the frozen manifest and per-repository SHAs, open exceptions and their ap
 | Release diagnostics | [Release #14](https://github.com/openAMRobot/openamrobot-release/pull/14) passed the [pinned release build](https://github.com/openAMRobot/openamrobot-release/actions/runs/47408431602) and [pinned navigation install](https://github.com/openAMRobot/openamrobot-release/actions/runs/47408431464). Include after maintainer merge. These runs cover rc.1 pins. |
 | ROS apt-source bootstrap | [Upperbody #119](https://github.com/openAMRobot/openamr-upperbody-sw/pull/119) passed the [a7 simulation rerun](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/47406270312). Earlier a6 and emulator checks passed. Include after maintainer review and merge. The old-baseline [#120](https://github.com/openAMRobot/openamr-upperbody-sw/pull/120) can close once the main-targeted fix lands. |
 | CTL-017 SIL flake | Keep [platform-sw #219](https://github.com/openAMRobot/openamr-platform-sw/issues/219) open until the regression owner records the failed attempt, passing rerun and candidate test disposition. |
-| Upper Body | [U05a review](https://github.com/openAMRobot/openamrobot-ui/pull/86#pullrequestreview-6195708611) requests a live-joint freshness fix and route evidence. [U05b](https://github.com/openAMRobot/openamrobot-ui/pull/76#pullrequestreview-6195708900) and [U05d](https://github.com/openAMRobot/openamrobot-ui/pull/77#pullrequestreview-6195709202) have reviewed fixtures. Apply the read-only fallback below if contracts are unaccepted. |
+| Upper Body | [U05a follow-up review](https://github.com/openAMRobot/openamrobot-ui/pull/86#pullrequestreview-6203005203) confirms seeded zeros were removed. A silent feed can still leave the pose marked live, and a partial sample can refresh older values. Resolve those cases and verify them on the route before sign-off. [U05b](https://github.com/openAMRobot/openamrobot-ui/pull/76#pullrequestreview-6195708900) and [U05d](https://github.com/openAMRobot/openamrobot-ui/pull/77#pullrequestreview-6195709202) have reviewed fixtures. Apply the read-only fallback below if contracts are unaccepted. |
 
 ## 16 December documentation and qualification freeze
 
@@ -29,6 +29,30 @@ At freeze, the regression lead records the exact candidate and mandatory test re
 | Independent clean-machine install | Independent runner, date, machine and OS, manifest SHA and archive SHA-256, exact checkout export, command log with exit codes, smoke-check results, deviations and verdict. The plan names different runners in the ownership board and dated gate. Obtain one written confirmation before the run. |
 | Whole archive acceptance | Independent reviewer, exact artifact URL and SHA-256, checksum and archive validation results, verified contents and exclusions, comparison with the proposed publication artifact, and verdict. Attach commands and output. |
 | Final QA decision | Candidate manifest and archive digest, links to all gate receipts, every approved deferral with its owner and reason, and the release authority's dated go/no-go decision. |
+
+Copy each receipt into the qualification PR when the corresponding evidence is available.
+
+```text
+Independent clean install
+Runner / UTC date:
+Machine / OS / profile:
+Manifest SHA / archive SHA-256:
+Exact checkout export / command and exit-code log:
+Runtime smoke results / deviations / verdict:
+
+Independent archive acceptance
+Reviewer / UTC date:
+Artifact URL / SHA-256 / proposed publication digest:
+Checksum, contents, exclusions and reproducibility receipts:
+Exceptions / verdict:
+
+Final QA decision
+Release authority / UTC date:
+Candidate manifest SHA / archive SHA-256:
+Gate receipt links:
+Approved deferrals, owners and reasons:
+Go/no-go:
+```
 
 ## Upper Body handoff for the UI integration owner
 
