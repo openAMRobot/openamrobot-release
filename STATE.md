@@ -99,3 +99,16 @@ Legacy CAD exclusion, 28 Nov 2026: #21 merged as `2ad1614` (archive `27ac1ff3...
 ## README contributor box (7 December 2026)
 
 Adds a short "Join the team" box near the top of README.md (QA, DevOps and releases track, good first issues, links to botshare.ai/contribute and the contributing guide). Documentation only; no code, dependency or CI change.
+
+
+## Issue #10: historical compute scope (28 November 2026)
+
+The legacy v0.0.1 release notes now label Raspberry Pi 5 / Teensy
+architecture as legacy and the next-cycle plan as historical. The original
+hardware facts are preserved; they do not define the 2.0 reference compute.
+This supersedes the earlier STATE observation that those notes lacked a legacy
+label. The old PR #15 hardware-specific 2.0 paragraph is removed rather than
+repeating an obsolete memory/carrier claim. All existing main STATE content
+is preserved above. No rc.1 pins, source lock, checksums, archive payload,
+release tag or decision-register entry changes. Textual checks do not prove
+hardware bring-up or physical/safety acceptance.
