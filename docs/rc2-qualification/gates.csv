@@ -9,6 +9,6 @@ MuJoCo and Isaac Sim,Simulator parity lead,2026-12-16,,Pending,,Parity report an
 Hardware design,Hardware design lead,2026-12-16,,Pending,,Evans and Cuma review and public package excludes prices,Hardware package review record and public inventory
 Regression and freeze,Regression lead,2026-12-16,,Pending,,Exact candidate pins and full ENG-07 regression with mandatory tests executed,Release qualification PR candidate pin list and ENG-07 report
 Documentation,Documentation lead,2026-12-16,,Pending,,Install operation architecture tutorials photos and video reviewed,Documentation review PR and reviewed media inventory
-Independent clean install,Installer to confirm,2026-12-17,,Pending,,Written clean-machine log against exact candidate,Release qualification PR independent installer receipt
-Whole archive,Archive acceptance owner,2026-12-17,,Pending,,Independent acceptance of exact archive digest,Release qualification PR independent archive receipt
+Independent clean install,Nimish,2026-12-17,,Pending,,Written clean-machine log against exact candidate,Release qualification PR independent installer receipt
+Whole archive,Vignesh,2026-12-17,,Pending,,Independent acceptance of exact archive digest,Release qualification PR independent archive receipt
 Release decision,Release authority,2026-12-18,,Pending,,Every gate passes or its feature is explicitly deferred,Release qualification PR final decision and deferral register

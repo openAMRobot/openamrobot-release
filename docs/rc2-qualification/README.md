@@ -23,6 +23,23 @@ Use [Manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30) 
 - **Defer unaccepted runtime bindings:** the [display-scope decision](https://github.com/openAMRobot/openamrobot-ui/pull/68#issuecomment-7443782991) allows the fixture reviews to proceed. Keep cards read-only and Operate off if the runtime contracts remain unaccepted on 9 December. The opt-in Reporting view still needs its owner's agreement.
 - **Carry into qualification:** [Gazebo strict verdict #154](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154), [SIL startup and Renode failures #221](https://github.com/openAMRobot/openamr-platform-sw/issues/221), and [intermittent SIL #219](https://github.com/openAMRobot/openamr-platform-sw/issues/219). Gate owners should record dispositions and exact-candidate reruns.
 
+## Release criteria R1?R8
+
+Use the [13-gate checklist](gates.csv) for receipt locations. The crosswalk also identifies evidence that belongs in the release notes or applies across test gates. All candidate criteria are pending.
+
+| Criterion | Owner | Gate rows and evidence to attach |
+| --- | --- | --- |
+| R1 ? Gazebo regression | Twin integration lead | Gazebo. Attach three full regression receipts and the ledger of ten successful starts. If Alex approves an exception, record its scope, owner and date. |
+| R2 ? Firmware Option A | Electrical owner | Firmware host tests and Firmware SIL. Link the exact Option A build and drive SIL evidence. Record the evidence level agreed with the owner. |
+| R3 ? Firmware Option B | Electrical owner | Firmware host tests and Firmware SIL. Link the exact Option B build, the agreed evidence level and the FW-B1 measurement sheet. |
+| R4 ? UI link loss | UI lead | Operator UI. Link the exact-candidate browser and ROS logs for link loss, stale and UNKNOWN displays. |
+| R5 ? Independent clean install | Nimish | Independent clean install. Attach the 17 December clean-machine log and exact checkout export. |
+| R6 ? Visible hold points | Electrical owner and release authority | Hardware design and Documentation. Publish all six hardware hold points and open rulings with an owner in the release notes. |
+| R7 ? Evidence level per function | Release and QA lead | Documentation and Release decision. Publish the evidence level (L0?L5), revision, receipt link and unverified scope for each function. |
+| R8 ? Honest counts | Release and QA lead | Applies to all test gates. ENG-07 aggregates exact-candidate results with nonzero test counts and distinguishes PASS, FAIL, SKIP and BLOCKED. |
+
+Navigation, Manipulation, MuJoCo and Isaac Sim, Regression and freeze, and Whole archive retain their own gate criteria and receipts. The release authority reviews those receipts alongside R1?R8 before the final decision.
+
 ## 16 December documentation and qualification freeze
 
 The [current installation guide](https://github.com/openAMRobot/openamrobot-docs/blob/a629e4ab8929fdb01bcf57bf287fa95e16dffe8d/docs/reference/openamrobot-2/digital-twin/rc1/installation.md) identifies Ubuntu 24.04, ROS Jazzy, the pinned bootstrap and the exact-export check. It distinguishes simulation and documents strict Gazebo pinning. Use the [two-runner rc.1 rehearsal](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/47360108481) as a procedural reference. Before signing the RC.2 guide off, compare its prerequisites, commands, strict dependency behavior and expected output against the RC.2 bootstrap and independent receipt. Review operation, architecture and tutorials against the same candidate.
@@ -35,7 +52,7 @@ At freeze, the regression lead records the exact candidate and mandatory test re
 
 | Receipt | Required contents |
 | --- | --- |
-| Independent clean-machine install | Independent runner, date, machine and OS, manifest SHA and archive SHA-256, exact checkout export, command log with exit codes, smoke-check results, deviations and verdict. The plan names different runners in the ownership board and dated gate. Obtain one written confirmation before the run. |
+| Independent clean-machine install | Independent runner, date, machine and OS, manifest SHA and archive SHA-256, exact checkout export, command log with exit codes, smoke-check results, deviations and verdict. Nimish owns this gate. Attach his run receipt to the checklist. |
 | Whole archive acceptance | Independent reviewer, exact artifact URL and SHA-256, checksum and archive validation results, verified contents and exclusions, comparison with the proposed publication artifact, and verdict. Attach commands and output. |
 | Final QA decision | Candidate manifest and archive digest, links to all gate receipts, every approved deferral with its owner and reason, and the release authority's dated go/no-go decision. |
 
@@ -84,10 +101,10 @@ Use the [existing twin workflow](https://github.com/openAMRobot/openamrobot-ui/b
 
 ## Independent install and archive acceptance
 
-The board and dated gate name different clean-install runners. Confirm one independent installer before 17 December. The archive acceptance owner verifies the exact archive, and the release QA lead reviews the evidence.
+Nimish is the sole clean-install owner under the revised RC.2 plan. Record the first clean-machine run before 11 December, the run on 11 December and the final candidate run on 17 December. The rehearse-and-review runs can use the published rc.1 instructions as a reference. Vignesh verifies the exact archive, and the release QA lead reviews both receipts.
 
 - Give the installer the pinned candidate, published install procedure, expected archive digest and required smoke checks.
-- Start from a clean machine or fresh environment. Record the OS, dependency versions, command log, exit codes, every manual workaround and the resulting runtime smoke checks.
+- Start from clean Ubuntu 24.04 x86_64 with at least 8 GB RAM and 12 GB free disk. Record disk space before and after, elapsed time to first PASS, the full command log, and the exit codes of the drive and lift smoke scenarios. Record any manual workaround and distinguish PASS, FAIL, SKIP and BLOCKED.
 - Have Vignesh independently verify the archive digest, expected contents and exclusions. Compare that digest with the archive Alex is asked to release.
 - Attach both receipts to the candidate gate rows. Record the exact failed step for a blocked install or archive mismatch.
 
