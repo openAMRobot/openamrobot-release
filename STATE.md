@@ -107,3 +107,5 @@ The draft runbook and gate checklist are in [docs/rc2-qualification](docs/rc2-qu
 4 December: the RC.2 handoff records the proposed 11 December code-freeze dispositions, candidate evidence locations, documentation and media review findings, and the independent install, archive and final QA receipt requirements. Candidate gate results remain pending.
 
 5 December: updated the U05a freeze blocker after the follow-up review and added fillable install, archive and final-QA receipt templates. The 4 December handoff passed repository quality and the pinned rc.1 workflow.
+
+8 December: linked the working RC.2 manifest, current merge-or-defer recommendations and the new Gazebo and SIL findings in the freeze handoff. Candidate results remain pending.
