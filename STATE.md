@@ -96,6 +96,10 @@ Documentation pin, 28 Nov 2026: #18 merged as `066aaf4` (archive `e1b6226c...85c
 
 Legacy CAD exclusion, 28 Nov 2026: #21 merged as `2ad1614` (archive `27ac1ff3...7a7a`, post-merge run 46169466837). Independent review found that `mechanical/cad/SW17_3D_model/MMP.00.00.00.000_Multipurpose_mobile_platform.zip` in openamr-platform-hw has 74 unreadable members of 88. Owner decision: exclude that one file through `exclude.json`, keep it in the hardware repository, distribute updated mechanical CAD separately. The lock changes only in its `exclude` list (33 paths); no source hash or pin changes. Two local builds, one with a verified fetch, are byte identical: SHA-256 `a434ca37b0b0e17c9717cb29ddb06a853a0c5d491788f5bb8608d63c30a3750d`, 302,515,293 bytes, 3,057 files verified, 3,058 entries. Against `27ac1ff3` the only payload change is the removed CAD archive; `MANIFEST.json` gains it under `excluded` and `checksums.sha256` loses its line. No nested archive has unreadable members; the confidential term occurs in no file, nested archives included. Not published, not tagged.
 
+## README contributor box (7 December 2026)
+
+Adds a short "Join the team" box near the top of README.md (QA, DevOps and releases track, good first issues, links to botshare.ai/contribute and the contributing guide). Documentation only; no code, dependency or CI change.
+
 ## RC.2 qualification preparation (3 December 2026)
 
 The draft runbook and gate checklist are in [docs/rc2-qualification](docs/rc2-qualification/README.md). Existing UI runs are rehearsal evidence on the listed revisions. Candidate pins, independent install, archive acceptance and publication remain pending.
