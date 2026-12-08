@@ -6,6 +6,11 @@ For the pending navigation release-install gate, see
 [pinned installation and troubleshooting](docs/navigation-install.md).
 This candidate validation does not change the historical v0.0.1 release.
 
+> [!TIP]
+> **Join the team.** This repository is part of the OpenAMRobot track **QA, DevOps and releases**. CI, integration tests and the release bundle that turns a dozen repositories into one robot people can install. Most tasks start in simulation, no hardware needed. Take a [good first issue](https://github.com/search?q=org%3AopenAMRobot+label%3A%22good+first+issue%22+state%3Aopen&type=issues), open a draft pull request, and grow from one issue to owning a module. A maintainer answers within two working days, and contributors are credited on the [Team page](https://botshare.ai/team).
+>
+> **[See all ten tracks →](https://botshare.ai/contribute)** · **[Contributing guide →](CONTRIBUTING.md)**
+
 The first public release of the OpenAMRobot platform.
 
 This release is a frozen snapshot of the OpenAMRobot ecosystem, containing all repositories required to study, build, modify, reproduce, and extend the platform.
