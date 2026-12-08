@@ -99,3 +99,17 @@ Legacy CAD exclusion, 28 Nov 2026: #21 merged as `2ad1614` (archive `27ac1ff3...
 ## README contributor box (7 December 2026)
 
 Adds a short "Join the team" box near the top of README.md (QA, DevOps and releases track, good first issues, links to botshare.ai/contribute and the contributing guide). Documentation only; no code, dependency or CI change.
+
+
+## Proposed harness rollout step (a), issue #11 (28 November 2026)
+
+Canonical shared rules v2 and repository-specific guidance are added to AGENTS.md;
+CLAUDE.md points only to that file. The local PR template keeps all organization
+headings at abb6451535d5152fa3a5df505fb39f2f1ed9b957 and preserves the existing
+repository contribution attestations, including institutional authorization. This is a Proposed
+rollout preparation, not a claim that the harness has been adopted or enforced.
+The caller remains unchanged at this stage. Subsequent pin, warn-only, enforce and
+ruleset changes each need the preceding reviewed stage merged and its evidence.
+Interfaces pilot acceptance by both CI and release owners is required before other
+repositories enable harness_warn or harness_checks. No exception or approval is invented.
+Issue #11 stays open until the staged rollout and required checks have been exercised.
