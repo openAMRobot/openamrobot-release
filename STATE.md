@@ -115,3 +115,5 @@ The draft runbook and gate checklist are in [docs/rc2-qualification](docs/rc2-qu
 9 December: recorded the working manifest validation and refreshed the Upper Body and independent-install evidence status. Candidate qualification remains pending.
 
 9 December: recorded the release and QA dispositions for working pins, the Upper Body fallback, cleanup and evidence counting.
+
+9 December: documented the R7 evidence levels and R8 counting rules for the qualification ledger. Candidate results remain pending.

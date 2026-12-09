@@ -56,6 +56,21 @@ Use the [13-gate checklist](gates.csv) for receipt locations. The crosswalk also
 
 Navigation, Manipulation, MuJoCo and Isaac Sim, Regression and freeze, and Whole archive retain their own gate criteria and receipts. The release authority reviews those receipts alongside R1?R8 before the final decision.
 
+### R7 evidence ledger and R8 counting
+
+For each function in the task register, record the task ID, exact candidate commit, observed evidence level, receipt URL, verdict and unverified scope. Use the highest level supported by the receipt for that revision. Keep a draft result pending when the evidence is missing or comes from an earlier candidate.
+
+| Level | Evidence |
+| --- | --- |
+| L0 | Code merged at the recorded commit |
+| L1 | Passing host tests |
+| L2 | Passing SIL or Renode results |
+| L3 | Signed bench record with outputs connected and no load |
+| L4 | Signed powered bench record with load under the electrical owner's written session approval |
+| L5 | On-robot evidence |
+
+Retain every failed or blocked attempt alongside reruns. Count only executed, passing results toward mandatory gates. Record skipped and blocked cases separately and link their tracking issues. A report in a PR description needs the underlying run or signed receipt before it counts.
+
 ## 16 December documentation and qualification freeze
 
 The [current installation guide](https://github.com/openAMRobot/openamrobot-docs/blob/a629e4ab8929fdb01bcf57bf287fa95e16dffe8d/docs/reference/openamrobot-2/digital-twin/rc1/installation.md) identifies Ubuntu 24.04, ROS Jazzy, the pinned bootstrap and the exact-export check. It distinguishes simulation and documents strict Gazebo pinning. Use the [two-runner rc.1 rehearsal](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/47360108481) as a procedural reference. Before signing the RC.2 guide off, compare its prerequisites, commands, strict dependency behavior and expected output against the RC.2 bootstrap and independent receipt. Review operation, architecture and tutorials against the same candidate.
