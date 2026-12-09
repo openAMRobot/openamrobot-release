@@ -8,7 +8,7 @@ Record the frozen manifest and per-repository SHAs, open exceptions and their ap
 
 | Change | Evidence and proposed disposition |
 | --- | --- |
-| UI apt retries | [UI #85](https://github.com/openAMRobot/openamrobot-ui/pull/85) is approved and ready for review. Include after maintainer merge and a passing required check. |
+| UI apt retries | [UI #85](https://github.com/openAMRobot/openamrobot-ui/pull/85) merged on 6 December as `7347c2164ab04e379c7a38470f79d6fe80407d37`. Confirm that the selected candidate UI pin contains this merge; the working manifest UI pin does. |
 | Release diagnostics | [Release #14](https://github.com/openAMRobot/openamrobot-release/pull/14) passed the [pinned release build](https://github.com/openAMRobot/openamrobot-release/actions/runs/47408431602) and [pinned navigation install](https://github.com/openAMRobot/openamrobot-release/actions/runs/47408431464). Include after maintainer merge. These runs cover rc.1 pins. |
 | ROS apt-source bootstrap | [Upperbody #119](https://github.com/openAMRobot/openamr-upperbody-sw/pull/119) passed the [a7 simulation rerun](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/47406270312). Earlier a6 and emulator checks passed. Include after maintainer review and merge. The old-baseline [#120](https://github.com/openAMRobot/openamr-upperbody-sw/pull/120) can close once the main-targeted fix lands. |
 | CTL-017 SIL flake | Keep [platform-sw #219](https://github.com/openAMRobot/openamr-platform-sw/issues/219) open until the regression owner records the failed attempt, passing rerun and candidate test disposition. |
@@ -28,6 +28,14 @@ Use [Manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30) 
 - [Manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30) is at working revision `c1c7be487d76118ecd03a91b84c6a5db0be5359b`. [Manifest validation](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/48098227822), [Jazzy source drivers](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/48098227879) and [repository quality](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/48098228821) passed on that revision. Track each regression against its actual manifest SHA.
 - [UI #86](https://github.com/openAMRobot/openamrobot-ui/pull/86) passed [CI](https://github.com/openAMRobot/openamrobot-ui/actions/runs/48099888626) at `d349d4a` with the per-joint freshness fix and received the release QA review. Code-owner disposition remains pending.
 - Nimish's first clean-machine receipt was not found in the release evidence checked on 9 December. Keep R5 pending. The hosted rc.1 rehearsal is procedural evidence.
+
+### 9 December evidence-maintenance update
+
+- Confirmed that [UI #85](https://github.com/openAMRobot/openamrobot-ui/pull/85) merged as `7347c2164ab04e379c7a38470f79d6fe80407d37` and is an ancestor of the working manifest's UI pin `736c6c5bb446aafcb24045bd6e65a265dacb1437`. The older include-after-merge proposal above is superseded by this record.
+- Closed obsolete [Manifest #22](https://github.com/openAMRobot/openamrobot-manifest/pull/22) as superseded by the merged RC.1 pin selection. No release pin was changed by that cleanup.
+- Added the existing [whole-archive inspection record](https://github.com/openAMRobot/openamrobot-release/pull/22#pullrequestreview-6099526237) to the published RC.1 release notes. This links prior local evidence; it is not a new RC.2 archive scan.
+- Requested the outstanding independent code-owner dispositions for [Release #14](https://github.com/openAMRobot/openamrobot-release/pull/14), [.github #107](https://github.com/openAMRobot/.github/pull/107), [UI #55](https://github.com/openAMRobot/openamrobot-ui/pull/55), [UI #83](https://github.com/openAMRobot/openamrobot-ui/pull/83) and [Docs #113](https://github.com/openAMRobot/openamrobot-docs/pull/113). Their review/merge gates remain external to this runbook change.
+- All 13 RC.2 candidate gate rows remain Pending. No candidate ref, digest, regression, independent install, archive acceptance or final release decision is added by this maintenance update.
 
 ### 9 December release and QA dispositions
 

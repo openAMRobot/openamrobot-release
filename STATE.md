@@ -117,3 +117,5 @@ The draft runbook and gate checklist are in [docs/rc2-qualification](docs/rc2-qu
 9 December: recorded the release and QA dispositions for working pins, the Upper Body fallback, cleanup and evidence counting.
 
 9 December: documented the R7 evidence levels and R8 counting rules for the qualification ledger. Candidate results remain pending.
+
+9 December maintenance: confirmed UI #85 merged as `7347c2164ab04e379c7a38470f79d6fe80407d37` and is included in the working manifest UI pin `736c6c5bb446aafcb24045bd6e65a265dacb1437`; closed superseded manifest #22 without changing pins; linked the existing whole-archive inspection record from the published RC.1 release notes; and requested outstanding independent code-owner dispositions. All 13 RC.2 candidate gates remain Pending. No candidate evidence or acceptance is claimed by this maintenance.
