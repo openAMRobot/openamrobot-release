@@ -1,0 +1,158 @@
+# RC.2 qualification and handoff
+
+The 18 December release decision uses evidence from the exact candidate. Keep the candidate ref or digest blank until frozen. Existing evidence in the gate checklist records prior runs. At the 16 December qualification freeze, record any feature without mandatory passing evidence for the release authority?s decision.
+
+## 11 December code freeze
+
+Record the frozen manifest and per-repository SHAs, open exceptions and their approvers, and the required CI runs. The following dispositions are proposed for the freeze review.
+
+| Change | Evidence and proposed disposition |
+| --- | --- |
+| UI apt retries | [UI #85](https://github.com/openAMRobot/openamrobot-ui/pull/85) merged on 6 December as `7347c2164ab04e379c7a38470f79d6fe80407d37`. Confirm that the selected candidate UI pin contains this merge; the working manifest UI pin does. |
+| Release diagnostics | [Release #14](https://github.com/openAMRobot/openamrobot-release/pull/14) passed the [pinned release build](https://github.com/openAMRobot/openamrobot-release/actions/runs/47408431602) and [pinned navigation install](https://github.com/openAMRobot/openamrobot-release/actions/runs/47408431464). Include after maintainer merge. These runs cover rc.1 pins. |
+| ROS apt-source bootstrap | [Upperbody #119](https://github.com/openAMRobot/openamr-upperbody-sw/pull/119) passed the [a7 simulation rerun](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/47406270312). Earlier a6 and emulator checks passed. Include after maintainer review and merge. The old-baseline [#120](https://github.com/openAMRobot/openamr-upperbody-sw/pull/120) can close once the main-targeted fix lands. |
+| CTL-017 SIL flake | Keep [platform-sw #219](https://github.com/openAMRobot/openamr-platform-sw/issues/219) open until the regression owner records the failed attempt, passing rerun and candidate test disposition. |
+| Upper Body | [U05a follow-up review](https://github.com/openAMRobot/openamrobot-ui/pull/86#pullrequestreview-6203005203) confirms seeded zeros were removed. A silent feed can still leave the pose marked live, and a partial sample can refresh older values. Resolve those cases and verify them on the route before sign-off. [U05b](https://github.com/openAMRobot/openamrobot-ui/pull/76#pullrequestreview-6195708900) and [U05d](https://github.com/openAMRobot/openamrobot-ui/pull/77#pullrequestreview-6195709202) have reviewed fixtures. Apply the read-only fallback below if contracts are unaccepted. |
+
+### 8 December freeze update
+
+Use [Manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30) as the working pin list for regression. Record the manifest revision with every run. The draft pins and their green manifest checks are preparation for qualification.
+
+- **Include when the UI pin contains them:** the merged conflict-marker guard [UI #78](https://github.com/openAMRobot/openamrobot-ui/pull/78) and APT retry change [UI #85](https://github.com/openAMRobot/openamrobot-ui/pull/85).
+- **Review before inclusion:** [Release #14](https://github.com/openAMRobot/openamrobot-release/pull/14) passed its release and navigation install workflows. [Upperbody #119](https://github.com/openAMRobot/openamr-upperbody-sw/pull/119) still needs owner adoption before leaving draft.
+- **Defer unaccepted runtime bindings:** the [display-scope decision](https://github.com/openAMRobot/openamrobot-ui/pull/68#issuecomment-7443782991) allows the fixture reviews to proceed. Keep cards read-only and Operate off if the runtime contracts remain unaccepted on 9 December. The opt-in Reporting view still needs its owner's agreement.
+- **Carry into qualification:** [Gazebo strict verdict #154](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154), [SIL startup and Renode failures #221](https://github.com/openAMRobot/openamr-platform-sw/issues/221), and [intermittent SIL #219](https://github.com/openAMRobot/openamr-platform-sw/issues/219). Gate owners should record dispositions and exact-candidate reruns.
+
+### 9 December evidence check
+
+- [Manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30) is at working revision `c1c7be487d76118ecd03a91b84c6a5db0be5359b`. [Manifest validation](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/48098227822), [Jazzy source drivers](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/48098227879) and [repository quality](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/48098228821) passed on that revision. Track each regression against its actual manifest SHA.
+- [UI #86](https://github.com/openAMRobot/openamrobot-ui/pull/86) passed [CI](https://github.com/openAMRobot/openamrobot-ui/actions/runs/48099888626) at `d349d4a` with the per-joint freshness fix and received the release QA review. Code-owner disposition remains pending.
+- Nimish's first clean-machine receipt was not found in the release evidence checked on 9 December. Keep R5 pending. The hosted rc.1 rehearsal is procedural evidence.
+
+### 9 December evidence-maintenance update
+
+- Confirmed that [UI #85](https://github.com/openAMRobot/openamrobot-ui/pull/85) merged as `7347c2164ab04e379c7a38470f79d6fe80407d37` and is an ancestor of the working manifest's UI pin `736c6c5bb446aafcb24045bd6e65a265dacb1437`. The older include-after-merge proposal above is superseded by this record.
+- Closed obsolete [Manifest #22](https://github.com/openAMRobot/openamrobot-manifest/pull/22) as superseded by the merged RC.1 pin selection. No release pin was changed by that cleanup.
+- Added the existing [whole-archive inspection record](https://github.com/openAMRobot/openamrobot-release/pull/22#pullrequestreview-6099526237) to the published RC.1 release notes. This links prior local evidence; it is not a new RC.2 archive scan.
+- Requested the outstanding independent code-owner dispositions for [Release #14](https://github.com/openAMRobot/openamrobot-release/pull/14), [.github #107](https://github.com/openAMRobot/.github/pull/107), [UI #55](https://github.com/openAMRobot/openamrobot-ui/pull/55), [UI #83](https://github.com/openAMRobot/openamrobot-ui/pull/83) and [Docs #113](https://github.com/openAMRobot/openamrobot-docs/pull/113). Their review/merge gates remain external to this runbook change.
+- All 13 RC.2 candidate gate rows remain Pending. No candidate ref, digest, regression, independent install, archive acceptance or final release decision is added by this maintenance update.
+
+### 9 December release and QA dispositions
+
+| Item | Disposition for freeze coordination |
+| --- | --- |
+| Working manifest | Use [Manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30) at `c1c7be487d76118ecd03a91b84c6a5db0be5359b` for current regression planning. All 12 organization pins matched their default branches when checked on 9 December. Record the manifest SHA actually tested. After code freeze, accept a targeted pin change only with its reason and affected gate reruns. |
+| Upper Body runtime scope | Use the [accepted display defaults](https://github.com/openAMRobot/openamrobot-ui/pull/68#issuecomment-7443782991). Apply the plan's read-only fallback for release planning. Show unavailable telemetry as UNKNOWN and leave Operate off. Production bindings stay deferred pending accepted ArmStatus and [manipulation API](https://github.com/openAMRobot/openamrobot-interfaces/pull/36) contracts and candidate evidence. Code-owner review of the page remains a separate step. |
+| ROS setup fix | Keep [Upperbody #119](https://github.com/openAMRobot/openamr-upperbody-sw/pull/119) in the pre-freeze queue pending owner adoption. Close [#120](https://github.com/openAMRobot/openamr-upperbody-sw/pull/120) after #119 merges. |
+| Cleanup | Keep proposed closure dispositions open until the repository owner signs off and each entry links its replacement or tracking issue. Keep the seven individual decisions from open item 58 with their designated decision makers. For Platform FW #76?#82, [#85](https://github.com/openAMRobot/openamr-platform-fw/pull/85) contains the original heads in its history. Evans reviews retained scope before closure. |
+| Evidence accounting | Retain failed attempts alongside passing reruns. Keep the [Gazebo strict verdict](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154) and [SIL startup and Renode failures](https://github.com/openAMRobot/openamr-platform-sw/issues/221) outside the passing gate count until reviewed candidate evidence is available. The install gate stays pending until Nimish's receipt is attached. |
+
+## Release criteria R1?R8
+
+Use the [13-gate checklist](gates.csv) for receipt locations. The crosswalk also identifies evidence that belongs in the release notes or applies across test gates. All candidate criteria are pending.
+
+| Criterion | Owner | Gate rows and evidence to attach |
+| --- | --- | --- |
+| R1 ? Gazebo regression | Twin integration lead | Gazebo. Attach three full regression receipts and the ledger of ten successful starts. If Alex approves an exception, record its scope, owner and date. |
+| R2 ? Firmware Option A | Electrical owner | Firmware host tests and Firmware SIL. Link the exact Option A build and drive SIL evidence. Record the evidence level agreed with the owner. |
+| R3 ? Firmware Option B | Electrical owner | Firmware host tests and Firmware SIL. Link the exact Option B build, the agreed evidence level and the FW-B1 measurement sheet. |
+| R4 ? UI link loss | UI lead | Operator UI. Link the exact-candidate browser and ROS logs for link loss, stale and UNKNOWN displays. |
+| R5 ? Independent clean install | Nimish | Independent clean install. Attach the 17 December clean-machine log and exact checkout export. |
+| R6 ? Visible hold points | Electrical owner and release authority | Hardware design and Documentation. Publish all six hardware hold points and open rulings with an owner in the release notes. |
+| R7 ? Evidence level per function | Release and QA lead | Documentation and Release decision. Publish the evidence level (L0?L5), revision, receipt link and unverified scope for each function. |
+| R8 ? Honest counts | Release and QA lead | Applies to all test gates. ENG-07 aggregates exact-candidate results with nonzero test counts and distinguishes PASS, FAIL, SKIP and BLOCKED. |
+
+Navigation, Manipulation, MuJoCo and Isaac Sim, Regression and freeze, and Whole archive retain their own gate criteria and receipts. The release authority reviews those receipts alongside R1?R8 before the final decision.
+
+### R7 evidence ledger and R8 counting
+
+For each function in the task register, record the task ID, exact candidate commit, observed evidence level, receipt URL, verdict and unverified scope. Use the highest level supported by the receipt for that revision. Keep a draft result pending when the evidence is missing or comes from an earlier candidate.
+
+| Level | Evidence |
+| --- | --- |
+| L0 | Code merged at the recorded commit |
+| L1 | Passing host tests |
+| L2 | Passing SIL or Renode results |
+| L3 | Signed bench record with outputs connected and no load |
+| L4 | Signed powered bench record with load under the electrical owner's written session approval |
+| L5 | On-robot evidence |
+
+Retain every failed or blocked attempt alongside reruns. Count only executed, passing results toward mandatory gates. Record skipped and blocked cases separately and link their tracking issues. A report in a PR description needs the underlying run or signed receipt before it counts.
+
+## 16 December documentation and qualification freeze
+
+The [current installation guide](https://github.com/openAMRobot/openamrobot-docs/blob/a629e4ab8929fdb01bcf57bf287fa95e16dffe8d/docs/reference/openamrobot-2/digital-twin/rc1/installation.md) identifies Ubuntu 24.04, ROS Jazzy, the pinned bootstrap and the exact-export check. It distinguishes simulation and documents strict Gazebo pinning. Use the [two-runner rc.1 rehearsal](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/47360108481) as a procedural reference. Before signing the RC.2 guide off, compare its prerequisites, commands, strict dependency behavior and expected output against the RC.2 bootstrap and independent receipt. Review operation, architecture and tutorials against the same candidate.
+
+The [Digital Twin media page](https://github.com/openAMRobot/openamrobot-docs/blob/a629e4ab8929fdb01bcf57bf287fa95e16dffe8d/docs/reference/openamrobot-2/digital-twin/media.md) lists no approved video. The documentation owner needs the actual photos and video, their source revision, captions and publication approval. Label simulation captures with the engine and profile. Link the reviewed items from the Documentation gate row.
+
+At freeze, the regression lead records the exact candidate and mandatory test receipts in the gate checklist. Each owner links their receipt at the location named in the checklist. Send missing mandatory evidence and the affected feature to the release authority for an explicit deferral decision.
+
+## 17?18 December receipt handoff
+
+| Receipt | Required contents |
+| --- | --- |
+| Independent clean-machine install | Independent runner, date, machine and OS, manifest SHA and archive SHA-256, exact checkout export, command log with exit codes, smoke-check results, deviations and verdict. Nimish owns this gate. Attach his run receipt to the checklist. |
+| Whole archive acceptance | Independent reviewer, exact artifact URL and SHA-256, checksum and archive validation results, verified contents and exclusions, comparison with the proposed publication artifact, and verdict. Attach commands and output. |
+| Final QA decision | Candidate manifest and archive digest, links to all gate receipts, every approved deferral with its owner and reason, and the release authority's dated go/no-go decision. |
+
+Copy each receipt into the qualification PR when the corresponding evidence is available.
+
+```text
+Independent clean install
+Runner / UTC date:
+Machine / OS / profile:
+Manifest SHA / archive SHA-256:
+Exact checkout export / command and exit-code log:
+Runtime smoke results / deviations / verdict:
+
+Independent archive acceptance
+Reviewer / UTC date:
+Artifact URL / SHA-256 / proposed publication digest:
+Checksum, contents, exclusions and reproducibility receipts:
+Exceptions / verdict:
+
+Final QA decision
+Release authority / UTC date:
+Candidate manifest SHA / archive SHA-256:
+Gate receipt links:
+Approved deferrals, owners and reasons:
+Go/no-go:
+```
+
+## Upper Body handoff for the UI integration owner
+
+- **#55 combined model.** Head `9fdc93b684856d4eb868f61873b440060ce1b1f2` has software-lead approval. The installed frontend matched all 27 built files. The Gazebo replay verified model delivery, both arms’ live joint readings, and continuous wheels without a false limit warning. Runtime provenance remains unavailable pending an approved producer. [PR](https://github.com/openAMRobot/openamrobot-ui/pull/55)
+- **#72 cameras.** The camera-only implementation is merged. Four browser fixture checks passed. Head, wrist and base roles need approved stream and metadata bindings. [PR](https://github.com/openAMRobot/openamrobot-ui/pull/72)
+- **#76 telemetry.** Head `a5e7184519ea30693926770264cf9c9f1dc746cf` passed hosted CI and four local state checks. Missing values stay unknown. Bind production fields after owner acceptance. [CI](https://github.com/openAMRobot/openamrobot-ui/actions/runs/46935832947)
+- **#77 manipulation.** Head `ced0a4d51fa718776b87db8ca3b5b2431ecc07ae` passed hosted CI and 20 local state checks. Plan, Preview and Execute remain fixture-only while the wire interfaces and runtime services are pending. [CI](https://github.com/openAMRobot/openamrobot-ui/actions/runs/46935895164)
+- **#80 and #82 twin and status.** #80 passed hosted simulation at `b16c8fc2093e9b17693a46993149b1a6bdc32a21`. #82 at `fd660bc2f69ea6bd4a29803d3906afc64376a464` passed 65 focused tests and a production build. Its Map panel is opt-in and shares the Reporting adapter. [Twin run](https://github.com/openAMRobot/openamrobot-ui/actions/runs/46933322702) · [Status PR](https://github.com/openAMRobot/openamrobot-ui/pull/82)
+
+Use the #68 merge sequence. Review U05a on 8 December, U05b on 9 December, and U05d on 11 December. If D04 or D12 is still unaccepted on 9 December, use the plan’s fallback of read-only cards and Operate off. Record the decision with the [#68 proposed defaults](https://github.com/openAMRobot/openamrobot-ui/pull/68#issuecomment-7284502979).
+
+## Qualification rehearsal and evidence
+
+Use the [existing twin workflow](https://github.com/openAMRobot/openamrobot-ui/blob/b16c8fc2093e9b17693a46993149b1a6bdc32a21/.github/workflows/twin-e2e.yml) as the reproduction entry point. Its completed rehearsal pinned platform `9865468849003728984af38b6c1fab0577ffbd7d` and interfaces `50ed777be7990edbd3465f33fd97a158e7e3b88b`. It covered build and served bytes, the restricted bridge, connection, Resume, goal cancellation, and simulated Stop and Resume. Candidate link-loss evidence is still required.
+
+1. For the candidate run, record the manifest and repository SHAs, profile, workflow revision and run ID. Confirm the checkout records match before counting results.
+2. Run the existing staged and installed frontend comparison, served-byte check, bridge checks and browser flow. Retain the graph snapshot and browser report. Use the workflow’s `check_served_frontend.py --expected ui/web/build --json out/served-frontend.json` step for the served-byte receipt.
+3. Have the UI gate owner exercise link loss in the simulator, verify unavailable or stale states and blocked controls, and check that reconnect does not repeat a prior operation. Save the browser trace and ROS logs.
+4. Record three full Gazebo regression receipts and ten start receipts against the same candidate. Each start receipt should include the attempt number, readiness result and clean shutdown. Record failed, skipped and blocked attempts explicitly.
+
+## Independent install and archive acceptance
+
+Nimish is the sole clean-install owner under the revised RC.2 plan. Record the first clean-machine run before 11 December, the run on 11 December and the final candidate run on 17 December. The rehearse-and-review runs can use the published rc.1 instructions as a reference. Vignesh verifies the exact archive, and the release QA lead reviews both receipts.
+
+- Give the installer the pinned candidate, published install procedure, expected archive digest and required smoke checks.
+- Start from clean Ubuntu 24.04 x86_64 with at least 8 GB RAM and 12 GB free disk. Record disk space before and after, elapsed time to first PASS, the full command log, and the exit codes of the drive and lift smoke scenarios. Record any manual workaround and distinguish PASS, FAIL, SKIP and BLOCKED.
+- Have Vignesh independently verify the archive digest, expected contents and exclusions. Compare that digest with the archive Alex is asked to release.
+- Attach both receipts to the candidate gate rows. Record the exact failed step for a blocked install or archive mismatch.
+
+### Local rehearsal receipt
+
+On 3 December, a fresh rerun at #80 head `b16c8fc2093e9b17693a46993149b1a6bdc32a21` passed 34 pure checks for the two allowlist profiles and bridge probe. From that checkout:
+
+```powershell
+uv run --with pytest --with pyyaml --with websockets python -m pytest -q ros2/src/openamr_ui_package/test/test_rosbridge_allowlist.py ros2/src/openamr_ui_bringup/test/test_twin_profile.py scripts/test_twin_bridge_probe.py
+```
+
+This receipt covers local unit checks. The hosted rehearsal linked above covers the running simulation.

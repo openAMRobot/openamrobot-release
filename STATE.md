@@ -99,3 +99,23 @@ Legacy CAD exclusion, 28 Nov 2026: #21 merged as `2ad1614` (archive `27ac1ff3...
 ## README contributor box (7 December 2026)
 
 Adds a short "Join the team" box near the top of README.md (QA, DevOps and releases track, good first issues, links to botshare.ai/contribute and the contributing guide). Documentation only; no code, dependency or CI change.
+
+## RC.2 qualification preparation (3 December 2026)
+
+The draft runbook and gate checklist are in [docs/rc2-qualification](docs/rc2-qualification/README.md). Existing UI runs are rehearsal evidence on the listed revisions. Candidate pins, independent install, archive acceptance and publication remain pending.
+
+4 December: the RC.2 handoff records the proposed 11 December code-freeze dispositions, candidate evidence locations, documentation and media review findings, and the independent install, archive and final QA receipt requirements. Candidate gate results remain pending.
+
+5 December: updated the U05a freeze blocker after the follow-up review and added fillable install, archive and final-QA receipt templates. The 4 December handoff passed repository quality and the pinned rc.1 workflow.
+
+8 December: linked the working RC.2 manifest, current merge-or-defer recommendations and the new Gazebo and SIL findings in the freeze handoff. Candidate results remain pending.
+
+8 December: mapped release criteria R1 to R8 to the gate evidence, recorded Nimish as the sole independent installer and Vignesh as archive acceptance owner, and left all candidate results pending.
+
+9 December: recorded the working manifest validation and refreshed the Upper Body and independent-install evidence status. Candidate qualification remains pending.
+
+9 December: recorded the release and QA dispositions for working pins, the Upper Body fallback, cleanup and evidence counting.
+
+9 December: documented the R7 evidence levels and R8 counting rules for the qualification ledger. Candidate results remain pending.
+
+9 December maintenance: confirmed UI #85 merged as `7347c2164ab04e379c7a38470f79d6fe80407d37` and is included in the working manifest UI pin `736c6c5bb446aafcb24045bd6e65a265dacb1437`; closed superseded manifest #22 without changing pins; linked the existing whole-archive inspection record from the published RC.1 release notes; and requested outstanding independent code-owner dispositions. All 13 RC.2 candidate gates remain Pending. No candidate evidence or acceptance is claimed by this maintenance.
