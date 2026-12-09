@@ -113,3 +113,5 @@ The draft runbook and gate checklist are in [docs/rc2-qualification](docs/rc2-qu
 8 December: mapped release criteria R1 to R8 to the gate evidence, recorded Nimish as the sole independent installer and Vignesh as archive acceptance owner, and left all candidate results pending.
 
 9 December: recorded the working manifest validation and refreshed the Upper Body and independent-install evidence status. Candidate qualification remains pending.
+
+9 December: recorded the release and QA dispositions for working pins, the Upper Body fallback, cleanup and evidence counting.

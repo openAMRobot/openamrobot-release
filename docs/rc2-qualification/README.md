@@ -29,6 +29,16 @@ Use [Manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30) 
 - [UI #86](https://github.com/openAMRobot/openamrobot-ui/pull/86) passed [CI](https://github.com/openAMRobot/openamrobot-ui/actions/runs/48099888626) at `d349d4a` with the per-joint freshness fix and received the release QA review. Code-owner disposition remains pending.
 - Nimish's first clean-machine receipt was not found in the release evidence checked on 9 December. Keep R5 pending. The hosted rc.1 rehearsal is procedural evidence.
 
+### 9 December release and QA dispositions
+
+| Item | Disposition for freeze coordination |
+| --- | --- |
+| Working manifest | Use [Manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30) at `c1c7be487d76118ecd03a91b84c6a5db0be5359b` for current regression planning. All 12 organization pins matched their default branches when checked on 9 December. Record the manifest SHA actually tested. After code freeze, accept a targeted pin change only with its reason and affected gate reruns. |
+| Upper Body runtime scope | Use the [accepted display defaults](https://github.com/openAMRobot/openamrobot-ui/pull/68#issuecomment-7443782991). Apply the plan's read-only fallback for release planning. Show unavailable telemetry as UNKNOWN and leave Operate off. Production bindings stay deferred pending accepted ArmStatus and [manipulation API](https://github.com/openAMRobot/openamrobot-interfaces/pull/36) contracts and candidate evidence. Code-owner review of the page remains a separate step. |
+| ROS setup fix | Keep [Upperbody #119](https://github.com/openAMRobot/openamr-upperbody-sw/pull/119) in the pre-freeze queue pending owner adoption. Close [#120](https://github.com/openAMRobot/openamr-upperbody-sw/pull/120) after #119 merges. |
+| Cleanup | Keep proposed closure dispositions open until the repository owner signs off and each entry links its replacement or tracking issue. Keep the seven individual decisions from open item 58 with their designated decision makers. For Platform FW #76?#82, [#85](https://github.com/openAMRobot/openamr-platform-fw/pull/85) contains the original heads in its history. Evans reviews retained scope before closure. |
+| Evidence accounting | Retain failed attempts alongside passing reruns. Keep the [Gazebo strict verdict](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154) and [SIL startup and Renode failures](https://github.com/openAMRobot/openamr-platform-sw/issues/221) outside the passing gate count until reviewed candidate evidence is available. The install gate stays pending until Nimish's receipt is attached. |
+
 ## Release criteria R1?R8
 
 Use the [13-gate checklist](gates.csv) for receipt locations. The crosswalk also identifies evidence that belongs in the release notes or applies across test gates. All candidate criteria are pending.
