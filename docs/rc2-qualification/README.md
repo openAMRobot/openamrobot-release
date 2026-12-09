@@ -23,6 +23,12 @@ Use [Manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30) 
 - **Defer unaccepted runtime bindings:** the [display-scope decision](https://github.com/openAMRobot/openamrobot-ui/pull/68#issuecomment-7443782991) allows the fixture reviews to proceed. Keep cards read-only and Operate off if the runtime contracts remain unaccepted on 9 December. The opt-in Reporting view still needs its owner's agreement.
 - **Carry into qualification:** [Gazebo strict verdict #154](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154), [SIL startup and Renode failures #221](https://github.com/openAMRobot/openamr-platform-sw/issues/221), and [intermittent SIL #219](https://github.com/openAMRobot/openamr-platform-sw/issues/219). Gate owners should record dispositions and exact-candidate reruns.
 
+### 9 December evidence check
+
+- [Manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30) is at working revision `c1c7be487d76118ecd03a91b84c6a5db0be5359b`. [Manifest validation](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/48098227822), [Jazzy source drivers](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/48098227879) and [repository quality](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/48098228821) passed on that revision. Track each regression against its actual manifest SHA.
+- [UI #86](https://github.com/openAMRobot/openamrobot-ui/pull/86) passed [CI](https://github.com/openAMRobot/openamrobot-ui/actions/runs/48099888626) at `d349d4a` with the per-joint freshness fix and received the release QA review. Code-owner disposition remains pending.
+- Nimish's first clean-machine receipt was not found in the release evidence checked on 9 December. Keep R5 pending. The hosted rc.1 rehearsal is procedural evidence.
+
 ## Release criteria R1?R8
 
 Use the [13-gate checklist](gates.csv) for receipt locations. The crosswalk also identifies evidence that belongs in the release notes or applies across test gates. All candidate criteria are pending.
