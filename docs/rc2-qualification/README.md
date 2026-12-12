@@ -64,6 +64,41 @@ Use the [13-gate checklist](gates.csv) for receipt locations. The crosswalk also
 
 Navigation, Manipulation, MuJoCo and Isaac Sim, Regression and freeze, and Whole archive retain their own gate criteria and receipts. The release authority reviews those receipts alongside R1?R8 before the final decision.
 
+### R1 Gazebo evidence ledger
+
+Keep the gate Pending until the approved [Manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30) revision and exact-candidate receipts are available. Mohamed supplies the runs. Karthikeyan reconciles the receipts for release review.
+
+| Candidate field | Value |
+| --- | --- |
+| Approved manifest commit and link | Pending |
+| Frozen Upperbody SHA and dispatch ref | Pending |
+| Strict workflow Platform SW and Interfaces SHAs | Pending |
+| Scene workflow Platform SW main, SIL and Interfaces SHAs | Pending |
+
+Verify the resolved checkout SHAs against the approved configuration before counting either workflow.
+
+Dispatch [Baseline 1 acceptance](https://github.com/openAMRobot/openamr-upperbody-sw/actions/workflows/baseline1-acceptance.yml) five times with `sequence=strict`, `profile=sim-oracle`, `station_approach=1` and `station_alignment=1`. Record both legs and each mission launch attempt. A BLOCKED start is a failed start even if a later attempt passes.
+
+| Dispatch | Run URL and attempt | Leg 1 phases and starts | Leg 2 phases and starts | Strict verdict and BLOCKED reasons |
+| --- | --- | --- | --- | --- |
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+
+Pair three distinct strict PASS dispatches with passing [Build 1 scene tests](https://github.com/openAMRobot/openamr-upperbody-sw/actions/workflows/build1-scene-tests.yml) on the same frozen candidate. Record the pairs in order and retain any failed pairs. The strict dispatches can also count in the start ledger.
+
+| Pair | Strict URL and attempt | Scene URL and attempt | scn01 result | Optional rerun URL, attempt and attribution | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+
+Under [Alex's Option 1 decision](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154#issuecomment-7649801270), allow one scene rerun on the same frozen commit only when the logs confirm the base reached the station, the approach returned status 6, all other checks passed, and the failure is attributable to Platform SW #201 or #207. Keep both receipts and the supporting logs. Count a passing rerun as PASS after rerun. Keep scn01 mandatory and track Upperbody #135, #142 and #147 separately.
+
+Record the final tally of successful starts out of ten, BLOCKED starts, consecutive qualifying pairs, and unresolved issues. R1 requires ten successful starts, zero BLOCKED starts, and three consecutive qualifying pairs.
+
 ### R7 evidence ledger and R8 counting
 
 For each function in the task register, record the task ID, exact candidate commit, observed evidence level, receipt URL, verdict and unverified scope. Use the highest level supported by the receipt for that revision. Keep a draft result pending when the evidence is missing or comes from an earlier candidate.
