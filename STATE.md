@@ -99,3 +99,14 @@ Legacy CAD exclusion, 28 Nov 2026: #21 merged as `2ad1614` (archive `27ac1ff3...
 ## README contributor box (7 December 2026)
 
 Adds a short "Join the team" box near the top of README.md (QA, DevOps and releases track, good first issues, links to botshare.ai/contribute and the contributing guide). Documentation only; no code, dependency or CI change.
+
+CI hardening follow-up (2026-10-31): remaining third-party action tags in
+the candidate and legacy build workflows are replaced by verified commit
+SHAs. Build/test command output is retained by an always-run diagnostics
+upload. Bash pipefail preserves command failures through tee. Successful
+candidate artifacts remain success-only. No source pins or checksums change.
+
+2026-11-25: CI hardening rebased onto main 438acdf after builder #12 merged.
+Checkout pins are consistent at v4.4.0; action comments record exact versions.
+Explicit Bash/pipefail rationale documented; always-run diagnostics and
+success-only candidate uploads retained. Source pins and lock unchanged.
