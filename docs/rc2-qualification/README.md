@@ -222,3 +222,19 @@ passed. See the [Platform SW #201 rerun log](https://github.com/openAMRobot/open
 Both attempts are historical evidence outside the frozen R1 tally. The
 approved single rerun is for eligible Build 1 scene failures. It does not
 apply to strict Baseline 1 mission legs.
+
+### First hosted R1 dispatches, 15 December
+
+Both runs use Upperbody `bcc1ccf1c4a8e6a977cbef5588ac9ffc94e0ae6c` from
+`release/v2.0.0-rc.2-r1`, Platform SW `19c62eb7dc374c442bcc93a541002bb460cce206`
+and Interfaces `50ed777be7990edbd3465f33fd97a158e7e3b88b`.
+
+| Workflow | Attempt | Receipt | Verdict |
+| --- | --- | --- | --- |
+| Baseline 1 strict, two legs | 1 | [49544846099](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49544846099/attempts/1) | Pending |
+| Build 1 scenes, qualification path | 1 | [49544854148](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49544854148/attempts/1) | Pending |
+
+The scene dispatch received Manifest `fcbec890ced2af6b0f4948d304981cf167ccc2f1`
+as `qualification_manifest_sha`. Strict acceptance uses the dependency pins
+embedded in its workflow. Retain the original receipt for every failed or
+BLOCKED attempt and append any eligible rerun receipt separately.
