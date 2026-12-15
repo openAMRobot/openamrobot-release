@@ -211,8 +211,14 @@ candidate. scn01 is mandatory; BLOCKED counts as a failed start.
 
 ### Historical station failure
 
-An [Upperbody #176](https://github.com/openAMRobot/openamr-upperbody-sw/pull/176)
-Baseline 1 leg failed at the station and passed on rerun, as recorded on
-[Platform SW #201](https://github.com/openAMRobot/openamr-platform-sw/issues/201).
-Retain both attempts in the evidence trail. This PR run is outside the frozen
-R1 tally.
+[Upperbody #176](https://github.com/openAMRobot/openamr-upperbody-sw/pull/176)
+ran Baseline 1 leg 1 at `960fcfd` on Platform SW `19c62eb`. In
+[attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49341274724/attempts/1)
+the simulation started, but navigation returned status 6. The final station
+turn did not complete, and alignment, grasp approach and retreat then failed.
+[Attempt 2](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49341274724/attempts/2)
+passed. See the [Platform SW #201 rerun log](https://github.com/openAMRobot/openamr-platform-sw/issues/201#issuecomment-7732334772).
+
+Both attempts are historical evidence outside the frozen R1 tally. The
+approved single rerun is for eligible Build 1 scene failures. It does not
+apply to strict Baseline 1 mission legs.
