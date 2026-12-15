@@ -274,9 +274,10 @@ for scene qualification. Strict dispatches use the workflow dependency pins.
 | Dispatch | Original receipt | Verdict |
 | --- | --- | --- |
 | Strict dispatch 1 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585298668/attempts/1) | Pending |
-| Qualification scene run 1 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585313726/attempts/1) | Pending |
-| Strict dispatch 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585326945/attempts/1) | Pending |
-| Qualification scene run 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585335504/attempts/1) | Pending |
-| Strict dispatch 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585347362/attempts/1) | Pending |
+| Qualification scene run 1 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585313726/attempts/1) | PASS |
+| Strict dispatch 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585326945/attempts/1) | PASS |
+| Qualification scene run 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585335504/attempts/1) | PASS |
+| Strict dispatch 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585347362/attempts/1) | FAIL. [Attempt 2](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585347362/attempts/2) and [attempt 3](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585347362/attempts/3) also failed. |
+| Qualification scene run 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49604013498/attempts/1) | Pending |
 | Strict dispatch 4 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585358326/attempts/1) | Pending |
-| Strict dispatch 5 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585366116/attempts/1) | Pending |
+| Strict dispatch 5 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585366116/attempts/1) | PASS |
