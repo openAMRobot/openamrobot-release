@@ -273,11 +273,29 @@ for scene qualification. Strict dispatches use the workflow dependency pins.
 
 | Dispatch | Original receipt | Verdict |
 | --- | --- | --- |
-| Strict dispatch 1 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585298668/attempts/1) | Pending |
+| Strict dispatch 1 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585298668/attempts/1) | FAIL. Leg 2 stopped 0.2465 m from the station on retreat, below the 0.25 m minimum. |
 | Qualification scene run 1 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585313726/attempts/1) | PASS |
 | Strict dispatch 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585326945/attempts/1) | PASS |
 | Qualification scene run 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585335504/attempts/1) | PASS |
-| Strict dispatch 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585347362/attempts/1) | FAIL. [Attempt 2](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585347362/attempts/2) and [attempt 3](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585347362/attempts/3) also failed. |
+| Strict dispatch 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585347362/attempts/1) | FAIL. Attempt 1 is the batch result. Leg 1 setup received HTTP 403 from packages.microsoft.com after 28 s. [Attempt 2](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585347362/attempts/2) and [attempt 3](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585347362/attempts/3) remain as historical receipts outside the tally. |
 | Qualification scene run 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49604013498/attempts/1) | Pending |
-| Strict dispatch 4 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585358326/attempts/1) | Pending |
+| Strict dispatch 4 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585358326/attempts/1) | FAIL. Leg 1 retreat forward drive ended with status 6. |
 | Strict dispatch 5 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585366116/attempts/1) | PASS |
+
+The Batch 2 retreat failures are tracked on [Platform SW #201](https://github.com/openAMRobot/openamr-platform-sw/issues/201).
+
+### R1 batch 3 strict dispatches
+
+This batch starts from zero on `release/v2.0.0-rc.2-r1` at Upperbody
+`bcc1ccf1c4a8e6a977cbef5588ac9ffc94e0ae6c`. The current manifest is
+`9eac7427c7f9a52152c007badda61732ba87d6e7`. The strict workflow uses its
+embedded Platform SW and Interfaces pins. Keep every original attempt
+in the ledger and count only attempt 1 for each workflow run.
+
+| Dispatch | Original receipt | Verdict |
+| --- | --- | --- |
+| 1 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632074172/attempts/1) | Pending |
+| 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632083334/attempts/1) | Pending |
+| 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632090813/attempts/1) | Pending |
+| 4 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632103747/attempts/1) | Pending |
+| 5 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632111574/attempts/1) | Pending |
