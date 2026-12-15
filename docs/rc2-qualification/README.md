@@ -238,3 +238,18 @@ The scene dispatch received Manifest `fcbec890ced2af6b0f4948d304981cf167ccc2f1`
 as `qualification_manifest_sha`. Strict acceptance uses the dependency pins
 embedded in its workflow. Retain the original receipt for every failed or
 BLOCKED attempt and append any eligible rerun receipt separately.
+
+### Remaining R1 dispatches, 15 December
+
+Submission order identifies the planned regression pairs. A pair counts after
+both verdicts and the start receipts are checked. The scene runs use the same
+qualification manifest SHA as the first pair.
+
+| Dispatch | Original receipt | Verdict |
+| --- | --- | --- |
+| Strict dispatch 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561968428/attempts/1) | Pending |
+| Qualification scene run 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561975578/attempts/1) | Pending |
+| Strict dispatch 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561982987/attempts/1) | Pending |
+| Qualification scene run 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561991547/attempts/1) | Pending |
+| Strict dispatch 4 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561999340/attempts/1) | Pending |
+| Strict dispatch 5 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49562006671/attempts/1) | Pending |
