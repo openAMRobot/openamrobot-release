@@ -247,9 +247,11 @@ qualification manifest SHA as the first pair.
 
 | Dispatch | Original receipt | Verdict |
 | --- | --- | --- |
-| Strict dispatch 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561968428/attempts/1) | Pending |
-| Qualification scene run 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561975578/attempts/1) | Pending |
-| Strict dispatch 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561982987/attempts/1) | Pending |
-| Qualification scene run 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561991547/attempts/1) | Pending |
+| Strict dispatch 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561968428/attempts/1) | PASS |
+| Qualification scene run 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561975578/attempts/1) | PASS |
+| Strict dispatch 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561982987/attempts/1) | BLOCKED, leg 2 no ROS /clock on all three mission tries |
+| Qualification scene run 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561991547/attempts/1) | PASS |
 | Strict dispatch 4 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561999340/attempts/1) | Pending |
-| Strict dispatch 5 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49562006671/attempts/1) | Pending |
+| Strict dispatch 5 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49562006671/attempts/1) | PASS |
+
+Strict dispatch 3 leg 1 passed 8/8. [Leg 2](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561982987/job/152624980458) stopped before phase 1 on each mission try, as recorded by the strict verdict. Keep the original receipt and all three BLOCKED starts under [Upperbody #135](https://github.com/openAMRobot/openamr-upperbody-sw/issues/135). Scene run 3 passed, but the pair does not qualify. The zero-BLOCKED criterion was not met in this batch.
