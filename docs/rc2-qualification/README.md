@@ -191,3 +191,20 @@ uv run --with pytest --with pyyaml --with websockets python -m pytest -q ros2/sr
 ```
 
 This receipt covers local unit checks. The hosted rehearsal linked above covers the running simulation.
+
+## 15 December evidence intake
+
+The gate ledger's Existing evidence column links reference runs. All 13 gates
+await candidate receipts. The firmware host and UI CI links cover their own
+repository commits. Platform SW SIL and docking are component checks.
+The Upperbody scene, emulator and simulators runs cover bcc1ccf1; they do not
+establish strict qualification or a recorded Isaac GPU run. The older strict
+dispatch and clean-install rehearsal remain historical evidence. Documentation
+CI covers the site build. Hardware review, archive and release decision need
+their respective human receipts.
+
+Manifest #30 now carries the Upperbody and Interfaces revisions and the
+provisional Platform SW revision. Record the approved manifest SHA and archive
+digest when issued. For R1 keep both attempts and run IDs if the accepted
+station-only status 6 exception allows a single scene rerun on the same
+candidate. scn01 is mandatory; BLOCKED counts as a failed start.
