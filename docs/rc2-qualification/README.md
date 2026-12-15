@@ -255,3 +255,28 @@ qualification manifest SHA as the first pair.
 | Strict dispatch 5 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49562006671/attempts/1) | PASS |
 
 Strict dispatch 3 leg 1 passed 8/8. [Leg 2](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561982987/job/152624980458) stopped before phase 1 on each mission try, as recorded by the strict verdict. Keep the original receipt and all three BLOCKED starts under [Upperbody #135](https://github.com/openAMRobot/openamr-upperbody-sw/issues/135). Scene run 3 passed, but the pair does not qualify. The zero-BLOCKED criterion was not met in this batch.
+
+### R1 batch 1 final result and batch 2 receipts
+
+Batch 1 used manifest `fcbec890ced2af6b0f4948d304981cf167ccc2f1`. Its
+[strict dispatch 4](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49561999340/attempts/1)
+finished PASS. Batch 1 closed with four of five strict dispatches passing
+and three of three scenes passing. Dispatch 3 had one BLOCKED leg. Gazebo
+stalled at simulation time 0.003 s on all three mission tries on the same
+runner, as reported by the gate owner. The original receipts above remain
+part of the batch record.
+
+Batch 2 starts with zero credited starts and regression pairs. It uses
+Upperbody `bcc1ccf1c4a8e6a977cbef5588ac9ffc94e0ae6c` from
+`release/v2.0.0-rc.2-r1` and manifest `9eac7427c7f9a52152c007badda61732ba87d6e7`
+for scene qualification. Strict dispatches use the workflow dependency pins.
+
+| Dispatch | Original receipt | Verdict |
+| --- | --- | --- |
+| Strict dispatch 1 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585298668/attempts/1) | Pending |
+| Qualification scene run 1 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585313726/attempts/1) | Pending |
+| Strict dispatch 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585326945/attempts/1) | Pending |
+| Qualification scene run 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585335504/attempts/1) | Pending |
+| Strict dispatch 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585347362/attempts/1) | Pending |
+| Strict dispatch 4 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585358326/attempts/1) | Pending |
+| Strict dispatch 5 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49585366116/attempts/1) | Pending |
