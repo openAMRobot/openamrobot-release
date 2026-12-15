@@ -294,8 +294,10 @@ in the ledger and count only attempt 1 for each workflow run.
 
 | Dispatch | Original receipt | Verdict |
 | --- | --- | --- |
-| 1 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632074172/attempts/1) | Pending |
-| 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632083334/attempts/1) | Pending |
-| 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632090813/attempts/1) | Pending |
-| 4 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632103747/attempts/1) | Pending |
-| 5 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632111574/attempts/1) | Pending |
+| 1 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632074172/attempts/1) | PASS, both legs, zero BLOCKED tries |
+| 2 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632083334/attempts/1) | PASS, both legs, zero BLOCKED tries |
+| 3 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632090813/attempts/1) | PASS, both legs, zero BLOCKED tries |
+| 4 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632103747/attempts/1) | PASS, both legs, zero BLOCKED tries |
+| 5 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632111574/attempts/1) | PASS, both legs, zero BLOCKED tries |
+
+Batch 3 met the strict-start criterion with 10 successful starts and zero BLOCKED tries. All five workflows passed on attempt 1.
