@@ -231,8 +231,8 @@ and Interfaces `50ed777be7990edbd3465f33fd97a158e7e3b88b`.
 
 | Workflow | Attempt | Receipt | Verdict |
 | --- | --- | --- | --- |
-| Baseline 1 strict, two legs | 1 | [49544846099](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49544846099/attempts/1) | Pending |
-| Build 1 scenes, qualification path | 1 | [49544854148](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49544854148/attempts/1) | Pending |
+| Baseline 1 strict, two legs | 1 | [49544846099](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49544846099/attempts/1) | PASS, both legs and strict verdict |
+| Build 1 scenes, qualification path | 1 | [49544854148](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49544854148/attempts/1) | PASS on first attempt |
 
 The scene dispatch received Manifest `fcbec890ced2af6b0f4948d304981cf167ccc2f1`
 as `qualification_manifest_sha`. Strict acceptance uses the dependency pins
