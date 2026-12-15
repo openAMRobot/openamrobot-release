@@ -204,7 +204,15 @@ CI covers the site build. Hardware review, archive and release decision need
 their respective human receipts.
 
 Manifest #30 now carries the Upperbody and Interfaces revisions and the
-provisional Platform SW revision. Record the approved manifest SHA and archive
+selected Platform SW revision (19c62eb). Record the approved manifest SHA and archive
 digest when issued. For R1 keep both attempts and run IDs if the accepted
 station-only status 6 exception allows a single scene rerun on the same
 candidate. scn01 is mandatory; BLOCKED counts as a failed start.
+
+### Historical station failure
+
+An [Upperbody #176](https://github.com/openAMRobot/openamr-upperbody-sw/pull/176)
+Baseline 1 leg failed at the station and passed on rerun, as recorded on
+[Platform SW #201](https://github.com/openAMRobot/openamr-platform-sw/issues/201).
+Retain both attempts in the evidence trail. This PR run is outside the frozen
+R1 tally.
