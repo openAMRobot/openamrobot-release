@@ -319,4 +319,27 @@ inside the narrower 0.27 to 0.29 m verification target and one reached
 0.29031 m. See [Mohamed’s verification report](https://github.com/openAMRobot/openamr-upperbody-sw/pull/178#issuecomment-7767469046).
 Candidate approval and fresh R1 dispatches are pending.
 
-[APT setup validation](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49801761249) is a single diagnostic dispatch on Upperbody "8febfebb683da968613a78b8aad6aed39c23aeec". It is outside R1 and awaits a verdict.
+[APT setup validation](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49801761249) passed on Upperbody `8febfebb683da968613a78b8aad6aed39c23aeec`. The Microsoft source cleanup and ROS Jazzy setup succeeded, and the single diagnostic leg passed. This run is outside R1.
+
+### Draft RC.2 release notes — known UI issues
+
+The bench used UI `8b50f1a6`. RC.2 pins UI
+`1195aacecc6ceec0e4cd6ca95b4fd5c79a88afd3`. The [six intervening commits](https://github.com/openAMRobot/openamrobot-ui/compare/8b50f1a6...1195aac)
+contain no fixes for the reported behaviors, so carry the bench findings
+forward as known issues for the pinned UI. These observations came from
+the bench revision. UI main advanced to `36a9470` with [UI #97](https://github.com/openAMRobot/openamrobot-ui/pull/97).
+The RC.2 UI pin stays at `1195aac`.
+
+| Issue | Operator-visible behavior |
+| --- | --- |
+| [UI #100](https://github.com/openAMRobot/openamrobot-ui/issues/100) | The enabled Laser layer draws nothing at its default 32% opacity. |
+| [UI #101](https://github.com/openAMRobot/openamrobot-ui/issues/101) | The platform clamps reverse to zero without UI feedback. |
+| [UI #102](https://github.com/openAMRobot/openamrobot-ui/issues/102) | Stop (software) during a goal is displayed as red Failed. |
+| [UI #103](https://github.com/openAMRobot/openamrobot-ui/issues/103) | The goal marker stays on the map after the goal ends. |
+| [UI #104](https://github.com/openAMRobot/openamrobot-ui/issues/104) | A new waypoint replaces the previous one, saved routes disappear after a tab switch, names with underscores are rejected, and there is no Run control. |
+| [UI #105](https://github.com/openAMRobot/openamrobot-ui/issues/105) | Dock stays enabled with docking disabled and can get stuck on Final approach. |
+| [UI #106](https://github.com/openAMRobot/openamrobot-ui/issues/106) | The top bar continues to show Connected during link loss. |
+| [UI #107](https://github.com/openAMRobot/openamrobot-ui/issues/107) | After reconnect, the UI shows Navigating for a goal that already succeeded. |
+| [UI #108](https://github.com/openAMRobot/openamrobot-ui/issues/108) | Health Centre scan and odometry rates differ from the rates measured on the ROS topics. |
+| [UI #109](https://github.com/openAMRobot/openamrobot-ui/issues/109) | With no AMCL pose, the Map shows an estimated position of -0.00, -0.00 m. |
+| [UI #110](https://github.com/openAMRobot/openamrobot-ui/issues/110) | The Map shows RGB Sim with the camera off and a dash for battery when no battery status is published. |
