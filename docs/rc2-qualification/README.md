@@ -301,3 +301,20 @@ in the ledger and count only attempt 1 for each workflow run.
 | 5 | [Attempt 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49632111574/attempts/1) | PASS, both legs, zero BLOCKED tries |
 
 Batch 3 met the strict-start criterion with 10 successful starts and zero BLOCKED tries. All five workflows passed on attempt 1.
+
+### Retreat fix verification, 16 December
+
+The verification for Upperbody #178 ran at
+`22446603887f0c6382b64fe327d65f1821e6ae74`. These legs are outside the R1
+tally. The earlier Batch 3 receipts remain associated with `bcc1ccf`.
+
+| Run | Leg 1 | Leg 2 |
+| --- | --- | --- |
+| [49762036616](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49762036616) | PASS, 8/8 | PASS, 8/8 |
+| [49762053227](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49762053227) | Setup failed with Microsoft apt HTTP 403. Mission did not run. | PASS, 8/8 |
+| [49762069383](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49762069383) | PASS, 8/8 | PASS, 8/8 |
+
+The five executed legs passed the 0.25 to 0.35 m retreat guard. Four were
+inside the narrower 0.27 to 0.29 m verification target and one reached
+0.29031 m. See [Mohamed’s verification report](https://github.com/openAMRobot/openamr-upperbody-sw/pull/178#issuecomment-7767469046).
+Candidate approval and fresh R1 dispatches are pending.
