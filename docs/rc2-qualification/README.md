@@ -318,3 +318,5 @@ The five executed legs passed the 0.25 to 0.35 m retreat guard. Four were
 inside the narrower 0.27 to 0.29 m verification target and one reached
 0.29031 m. See [Mohamed’s verification report](https://github.com/openAMRobot/openamr-upperbody-sw/pull/178#issuecomment-7767469046).
 Candidate approval and fresh R1 dispatches are pending.
+
+[APT setup validation](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49801761249) is a single diagnostic dispatch on Upperbody "8febfebb683da968613a78b8aad6aed39c23aeec". It is outside R1 and awaits a verdict.
