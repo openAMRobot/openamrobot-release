@@ -369,5 +369,7 @@ R1 starts from zero. Keep every attempt and verdict. A BLOCKED start counts as a
 | Strict 4 | [50038129890](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038129890/attempts/1) | Pending verdict review |
 | Strict 5 | [50038135479](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038135479/attempts/1) | Pending verdict review |
 | Scene 1 | [50038141428](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038141428/attempts/1) | Pending verdict review |
-| Scene 2 | [50038147803](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038147803/attempts/1) | Pending verdict review |
+| Scene 2 | [50038147803](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038147803/attempts/1) | CANCELLED in the GitHub concurrency queue. All six lanes were cancelled before any steps ran. The R1 scene result recorded FAIL (SCENE: cancelled). R1 disposition pending Alex's decision. |
 | Scene 3 | [50038153587](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038153587/attempts/1) | Pending verdict review |
+
+Scene 3 displaced Scene 2 from the per-lane queue. Keep the original receipt and wait for Alex's decision before dispatching a replacement. Dispatch future scene runs one at a time, after all six lanes of the preceding run have started.
