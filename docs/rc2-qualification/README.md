@@ -363,13 +363,15 @@ R1 starts from zero. Keep every attempt and verdict. A BLOCKED start counts as a
 
 | Dispatch | Attempt 1 receipt | Verdict |
 | --- | --- | --- |
-| Strict 1 | [50038084494](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038084494/attempts/1) | Pending verdict review |
-| Strict 2 | [50038117815](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038117815/attempts/1) | Pending verdict review |
-| Strict 3 | [50038123483](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038123483/attempts/1) | Pending verdict review |
-| Strict 4 | [50038129890](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038129890/attempts/1) | Pending verdict review |
-| Strict 5 | [50038135479](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038135479/attempts/1) | Pending verdict review |
-| Scene 1 | [50038141428](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038141428/attempts/1) | Pending verdict review |
+| Strict 1 | [50038084494](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038084494/attempts/1) | PASS. Both legs passed 8/8 on mission try 1, with zero BLOCKED starts. Retreat: 0.27955 / 0.28018 m. |
+| Strict 2 | [50038117815](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038117815/attempts/1) | PASS. Both legs passed 8/8 on mission try 1, with zero BLOCKED starts. Retreat: 0.28113 / 0.27248 m. |
+| Strict 3 | [50038123483](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038123483/attempts/1) | PASS. Both legs passed 8/8 on mission try 1, with zero BLOCKED starts. Retreat: 0.28381 / 0.28111 m. |
+| Strict 4 | [50038129890](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038129890/attempts/1) | PASS. Both legs passed 8/8 on mission try 1, with zero BLOCKED starts. Retreat: 0.28223 / 0.28205 m. |
+| Strict 5 | [50038135479](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038135479/attempts/1) | PASS. Both legs passed 8/8 on mission try 1, with zero BLOCKED starts. Retreat: 0.27938 / 0.27932 m. |
+| Scene 1 | [50038141428](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038141428/attempts/1) | PASS on attempt 1. No rerun. 438 passed, zero failed, BLOCKED or skipped, and one XFAIL (#126). |
 | Scene 2 | [50038147803](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038147803/attempts/1) | CANCELLED in the GitHub concurrency queue. All six lanes were cancelled before any steps ran. The R1 scene result recorded FAIL (SCENE: cancelled). R1 disposition pending Alex's decision. |
-| Scene 3 | [50038153587](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038153587/attempts/1) | Pending verdict review |
+| Scene 3 | [50038153587](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038153587/attempts/1) | PASS on attempt 1. No rerun. 438 passed, zero failed, BLOCKED or skipped, and one XFAIL (#126). |
 
 Scene 3 displaced Scene 2 from the per-lane queue. Keep the original receipt and wait for Alex's decision before dispatching a replacement. Dispatch future scene runs one at a time, after all six lanes of the preceding run have started.
+
+Mohamed's [first-attempt log review](https://github.com/openAMRobot/openamrobot-manifest/pull/30#issuecomment-7810791871) confirms all ten strict starts passed and all twelve executed scene lanes verified the frozen pins. The APT cleanup ran in the ten legs and twelve lanes without a Microsoft source or apt fetch error. The strict-start criterion is met. R1 remains pending Alex's decision on the cancelled scene and the three-pair criterion. These are simulation results.
