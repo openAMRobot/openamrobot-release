@@ -317,7 +317,7 @@ tally. The earlier Batch 3 receipts remain associated with `bcc1ccf`.
 The five executed legs passed the 0.25 to 0.35 m retreat guard. Four were
 inside the narrower 0.27 to 0.29 m verification target and one reached
 0.29031 m. See [Mohamed’s verification report](https://github.com/openAMRobot/openamr-upperbody-sw/pull/178#issuecomment-7767469046).
-Candidate approval and fresh R1 dispatches are pending.
+The approved R1 candidate and freeze record are below.
 
 [APT setup validation](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49801761249) passed on Upperbody `8febfebb683da968613a78b8aad6aed39c23aeec`. The Microsoft source cleanup and ROS Jazzy setup succeeded, and the single diagnostic leg passed. This run is outside R1.
 
@@ -343,3 +343,18 @@ The RC.2 UI pin stays at `1195aac`.
 | [UI #108](https://github.com/openAMRobot/openamrobot-ui/issues/108) | Health Centre scan and odometry rates differ from the rates measured on the ROS topics. |
 | [UI #109](https://github.com/openAMRobot/openamrobot-ui/issues/109) | With no AMCL pose, the Map shows an estimated position of -0.00, -0.00 m. |
 | [UI #110](https://github.com/openAMRobot/openamrobot-ui/issues/110) | The Map shows RGB Sim with the camera off and a dash for battery when no battery status is published. |
+
+### Frozen R1 qualification inputs
+
+Freeze recorded **2026-12-17 11:04:00 UTC** (12:04:00 CET).
+
+- [Manifest #30 frozen R1 snapshot](https://github.com/openAMRobot/openamrobot-manifest/commit/45b2f2f7e95fdae244b509807b5c6d96b9385106): `45b2f2f7e95fdae244b509807b5c6d96b9385106`.
+- Upperbody: `a2426e0a5fd5e08362baad5b843b7c3b72cf1c21` on `release/v2.0.0-rc.2-r1`.
+- Platform SW: `19c62eb7dc374c442bcc93a541002bb460cce206`. Interfaces: `50ed777be7990edbd3465f33fd97a158e7e3b88b`.
+- Rehearsals passed on attempt 1: [Baseline 1](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49843304557) and [Build 1 scenes](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/49843310983). These runs and the earlier batches remain historical receipts outside the new tally.
+
+R1 starts from zero. Keep every attempt and verdict. A BLOCKED start counts as a failure. The approved scene-only exception allows one rerun for a qualifying #201/#207 result on the same candidate, with both attempts retained.
+
+### Draft RC.2 release notes ? known platform issue
+
+- [Platform SW #253](https://github.com/openAMRobot/openamr-platform-sw/issues/253). A Stop during the forward stage of the retreat stops the base at once, but the goal is not cancelled. It ends ABORTED after about 12 s, and Resume is refused until then. Kunal observed the base come to rest within 0.25 s and 15 mm in three candidate runs on Upperbody `a2426e0` and Platform SW `19c62eb`. The fix is deferred until after RC.2 alongside the link-loss change.
