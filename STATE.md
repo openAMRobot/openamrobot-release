@@ -110,3 +110,17 @@ candidate artifacts remain success-only. No source pins or checksums change.
 Checkout pins are consistent at v4.4.0; action comments record exact versions.
 Explicit Bash/pipefail rationale documented; always-run diagnostics and
 success-only candidate uploads retained. Source pins and lock unchanged.
+
+## Issue #10: historical compute scope (28 November 2026)
+
+The legacy v0.0.1 release notes now label Raspberry Pi 5 / Teensy
+architecture as legacy and the next-cycle plan as historical. The original
+hardware facts are preserved; they do not define the 2.0 reference compute.
+This supersedes the earlier STATE observation that those notes lacked a legacy
+label. The old PR #15 hardware-specific 2.0 paragraph is removed rather than
+repeating an obsolete memory/carrier claim. The rc.1 link targets the tagged
+notes so it works outside the repository. Previously published archives and
+checksums stay unchanged. Future legacy builds include the revised top-level
+notes and generate checksums for those bytes. The rc.1 build inputs and the
+decision register are unaffected. Textual checks do not prove
+hardware bring-up or physical/safety acceptance.
