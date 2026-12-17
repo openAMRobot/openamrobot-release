@@ -371,7 +371,19 @@ R1 starts from zero. Keep every attempt and verdict. A BLOCKED start counts as a
 | Scene 1 | [50038141428](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038141428/attempts/1) | PASS on attempt 1. No rerun. 438 passed, zero failed, BLOCKED or skipped, and one XFAIL (#126). |
 | Scene 2 | [50038147803](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038147803/attempts/1) | CANCELLED in the GitHub concurrency queue. All six lanes were cancelled before any steps ran. The R1 scene result recorded FAIL (SCENE: cancelled). R1 disposition pending Alex's decision. |
 | Scene 3 | [50038153587](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038153587/attempts/1) | PASS on attempt 1. No rerun. 438 passed, zero failed, BLOCKED or skipped, and one XFAIL (#126). |
+| Scene 2 replacement | [50099356565](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50099356565/attempts/1) | Dispatched on frozen Upperbody and manifest. Verdict pending. |
 
-Scene 3 displaced Scene 2 from the per-lane queue. Keep the original receipt and wait for Alex's decision before dispatching a replacement. Dispatch future scene runs one at a time, after all six lanes of the preceding run have started.
+Scene 3 displaced Scene 2 from the per-lane queue. Keep the original receipt. Alex's decision on how it counts remains pending. Dispatch future scene runs one at a time, after all six lanes of the preceding run have started.
 
 Mohamed's [first-attempt log review](https://github.com/openAMRobot/openamrobot-manifest/pull/30#issuecomment-7810791871) confirms all ten strict starts passed and all twelve executed scene lanes verified the frozen pins. The APT cleanup ran in the ten legs and twelve lanes without a Microsoft source or apt fetch error. The strict-start criterion is met. R1 remains pending Alex's decision on the cancelled scene and the three-pair criterion. These are simulation results.
+
+### Supporting workflows on the frozen Upperbody candidate
+
+These runs support other qualification gates and are outside the R1 tally. Detailed counts and gate-owner dispositions are pending.
+
+| Workflow | Candidate run | GitHub status at recording |
+| --- | --- | --- |
+| Model tests A7 | [50097613851](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097613851) | In progress |
+| Simulators | [50097635485](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097635485) | Success |
+| OpenArm emulator | [50097657204](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097657204) | Success |
+| xacro lock reproduction | [50097678945](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097678945) | Success |
