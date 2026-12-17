@@ -118,7 +118,9 @@ architecture as legacy and the next-cycle plan as historical. The original
 hardware facts are preserved; they do not define the 2.0 reference compute.
 This supersedes the earlier STATE observation that those notes lacked a legacy
 label. The old PR #15 hardware-specific 2.0 paragraph is removed rather than
-repeating an obsolete memory/carrier claim. All existing main STATE content
-is preserved above. No rc.1 pins, source lock, checksums, archive payload,
-release tag or decision-register entry changes. Textual checks do not prove
+repeating an obsolete memory/carrier claim. The rc.1 link targets the tagged
+notes so it works outside the repository. Previously published archives and
+checksums stay unchanged. Future legacy builds include the revised top-level
+notes and generate checksums for those bytes. The rc.1 build inputs and the
+decision register are unaffected. Textual checks do not prove
 hardware bring-up or physical/safety acceptance.

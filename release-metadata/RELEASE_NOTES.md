@@ -2,7 +2,7 @@
 
 > Historical v0.0.1 / legacy architecture. These notes preserve that frozen
 > package and its plans at the time; they do not define the OpenAMRobot 2.0
-> reference compute. See [the rc.1 notes](v2.0.0-rc.1/RELEASE_NOTES.md) for the
+> reference compute. See [the rc.1 notes](https://github.com/openAMRobot/openamrobot-release/blob/v2.0.0-rc.1/release-metadata/v2.0.0-rc.1/RELEASE_NOTES.md) for the
 > separate 2.0 Digital Twin release scope.
 
 ## First public product release
