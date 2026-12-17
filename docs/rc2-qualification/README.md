@@ -358,3 +358,16 @@ R1 starts from zero. Keep every attempt and verdict. A BLOCKED start counts as a
 ### Draft RC.2 release notes ? known platform issue
 
 - [Platform SW #253](https://github.com/openAMRobot/openamr-platform-sw/issues/253). A Stop during the forward stage of the retreat stops the base at once, but the goal is not cancelled. It ends ABORTED after about 12 s, and Resume is refused until then. Kunal observed the base come to rest within 0.25 s and 15 mm in three candidate runs on Upperbody `a2426e0` and Platform SW `19c62eb`. The fix is deferred until after RC.2 alongside the link-loss change.
+
+### Frozen-candidate R1 dispatches, 17 December
+
+| Dispatch | Attempt 1 receipt | Verdict |
+| --- | --- | --- |
+| Strict 1 | [50038084494](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038084494/attempts/1) | Pending verdict review |
+| Strict 2 | [50038117815](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038117815/attempts/1) | Pending verdict review |
+| Strict 3 | [50038123483](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038123483/attempts/1) | Pending verdict review |
+| Strict 4 | [50038129890](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038129890/attempts/1) | Pending verdict review |
+| Strict 5 | [50038135479](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038135479/attempts/1) | Pending verdict review |
+| Scene 1 | [50038141428](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038141428/attempts/1) | Pending verdict review |
+| Scene 2 | [50038147803](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038147803/attempts/1) | Pending verdict review |
+| Scene 3 | [50038153587](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038153587/attempts/1) | Pending verdict review |
