@@ -1,0 +1,62 @@
+{
+  "product": {
+    "name": "OpenAMRobot",
+    "version": "2.0.0-rc.2",
+    "status": "candidate snapshot; not release acceptance"
+  },
+  "manifest": "manifests/v2.0.0-rc.2.repos",
+  "manifest_sha256": "a4665612377ad2cb838dfa1e2f9cd07168d3dc01e1641d88bbf5fe7f1b0143aa",
+  "sources": {
+    "src/openamrobot-interfaces": "2774943993a39181bf4d721001f08d345e3984bc865b1ae76650b32bb07d7725",
+    "src/openamrobot-comm": "95514e6afe1bd53313ddcaad4723305d1536a9ebf03e0bc12834f56d918622f1",
+    "src/openamrobot-manipulation": "df77c5356d9dc5688471103274f6a46fb3293e218190b47de6ccf7075a7a84e3",
+    "src/openamr-platform-sw": "f9017617f0a8a16296dfae31b731d2c8b282626fe80d3db54691594289476092",
+    "src/openamr-upperbody-sw": "be5d220edd933daa3fabeeed7f6c84c8ac764046f4dcb0ca47c20bc3b5c7b536",
+    "src/openamrobot-embodied-ai": "3702b24b12fc9ae7193b2e696a0549384fc93e42d57974d4cd97bab911f8c5bb",
+    "firmware/openamr-platform-fw": "fb47b54490e2932460f83dfeccff6ec4ef8454a6bcd978995399aa4ed5358898",
+    "firmware/openamr-upperbody-fw": "a60796a47d6ebcf59100f158d938da7f596e76267164acfa8844d7c626d170d0",
+    "hardware/openamr-platform-hw": "8f2b0805b333f0050f293b60db81cb23eeacba20c429f259f05309eab30e3d29",
+    "hardware/openamr-upperbody-hw": "d5e01e384b6b607eb1ff2ab89622040b3e8e5e06bcf3d6b45013f0f878dd1b6f",
+    "ui/openamrobot-ui": "cc1b77282d9ca0fe9bf3f631b68b2d332dac15ef0d6042cfa523ef69ef61f763",
+    "docs/openamrobot-docs": "9cd2c4e2e45e1ee0ffe9ee1cbcaa21ce9df908ac9bf3217014c85ec2de5cc6a6",
+    "src/sllidar_ros2": "970b3978319bd95318d1d074de931d75283b36e96982d5c07cd59f43ac934bb7",
+    "src/micro_ros_agent": "81c1ff84991841682efd4beab8fe826b9164a3527c24a10d257d2e6fce18bc55"
+  },
+  "exclude": {
+    "hardware/openamr-platform-hw": [
+      "datasheets/Benewake/TF-Luna/Datasheet/en.pdf",
+      "datasheets/Benewake/TF-Luna/User-Manual/en.pdf",
+      "datasheets/MaxBotix/MB7060/11838.pdf",
+      "datasheets/MikroE/6DOF_IMU_14_Click/6dof-imu-14-click-schematic-v100.pdf",
+      "datasheets/STMicroelectronics/STM32H723ZG/es0491-stm32h72xx73xx-device-errata-stmicroelectronics.pdf",
+      "datasheets/STMicroelectronics/STM32H723ZG/mb1364-h723zg-e01_schematic.pdf",
+      "datasheets/STMicroelectronics/STM32H723ZG/stm32h723zg.pdf",
+      "datasheets/STMicroelectronics/STM32H723ZG/um2407-stm32h7-nucleo144-board-stmicroelectronics.pdf",
+      "datasheets/TDK/ICM-42688-P/DS-000347-ICM-42688-P-v1.9.pdf",
+      "datasheets/TZBot/battery_BMS/1-24V20Ah L220W200H100 Battery Specification2024-5-7.pdf",
+      "datasheets/TZBot/battery_BMS/BMS serial communication protocol-A5.pdf",
+      "datasheets/ZDmotor/Brushless ZD motors_60_200W.pdf",
+      "datasheets/ZDmotor/Driver_ZD_article.jpg",
+      "datasheets/ZDmotor/ZBLD.C20-485 MODBUS(RTU)-English.pdf",
+      "datasheets/ZLTech/ZLTECH-Hub-Motor-List.pdf",
+      "datasheets/ZLTech/drivers/ZLAC8015D_Manuals/ZLAC8015D CANopen Communication Quick Start Guide  Version 1.01-20240325.pdf",
+      "datasheets/ZLTech/drivers/ZLAC8015D_Manuals/ZLAC8015D CANopen Communication Routine Version 1.08-20240325.pdf",
+      "datasheets/ZLTech/drivers/ZLAC8015D_Manuals/ZLAC8015D Manual Version 1.03-20240325.pdf",
+      "datasheets/ZLTech/drivers/ZLAC8015D_Manuals/ZLAC8015D PC Software Instruction  Version 1.00-20240325.pdf",
+      "datasheets/ZLTech/drivers/ZLAC8015D_Manuals/ZLAC8015D RS485 Communication Quick Start Guide  Version 1.01-20240325.pdf",
+      "datasheets/ZLTech/drivers/ZLAC8015D_Manuals/ZLAC8015D RS485 Communication Version 1.07-20240325.pdf",
+      "datasheets/ZLTech/drivers/ZLAC8030L_Manuals/ZLAC8030L CANopen COMMUNICATION Version 1.02.pdf",
+      "datasheets/ZLTech/drivers/ZLAC8030L_Manuals/ZLAC8030L MANUAL Version 1.00.pdf",
+      "datasheets/ZLTech/drivers/ZLAC8030L_Manuals/ZLAC8030L RS485 COMMUNICATION Version 1.01.pdf",
+      "datasheets/ZLTech/wheel_ZLLG80ASM250/ZLLG80ASM250-L V1.0.zip",
+      "datasheets/ZLTech/wheel_ZLLG80ASM250/ZLLG80ASM250-L V3.0single-shaft.SLDASM",
+      "datasheets/ZLTech/wheel_ZLLG80ASM250/ZLLG80ASM250-L V3.0single-shaft.STEP",
+      "datasheets/ZLTech/wheel_ZLLG80ASM250/ZLLG80ASM250-L V3.0single-shaft.dwg",
+      "datasheets/ZLTech/wheel_ZLLG80ASM250/ZLLG80ASM250-L V3.0single-shaft.pdf",
+      "datasheets/ZLTech/wheel_ZLLG80ASM250/ZLLG80ASM250-L-B2 V1.01 double-shaft.STEP",
+      "datasheets/ZLTech/wheel_ZLLG80ASM250/ZLLG80ASM250-L-B2 V1.01 double-shaft.dwg",
+      "datasheets/ZLTech/wheel_ZLLG80ASM250/ZLLG80ASM250-L-B2 V1.01 double-shaft.pdf",
+      "mechanical/cad/SW17_3D_model/MMP.00.00.00.000_Multipurpose_mobile_platform.zip"
+    ]
+  }
+}
