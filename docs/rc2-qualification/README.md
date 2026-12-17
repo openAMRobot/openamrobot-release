@@ -379,11 +379,17 @@ Mohamed's [first-attempt log review](https://github.com/openAMRobot/openamrobot-
 
 ### Supporting workflows on the frozen Upperbody candidate
 
-These runs support other qualification gates and are outside the R1 tally. Detailed counts and gate-owner dispositions are pending.
+These runs support other qualification gates and are outside the R1 tally. Counts below come from the [candidate log review](https://github.com/openAMRobot/openamrobot-manifest/pull/30#issuecomment-7812616274). Gate-owner dispositions remain pending.
 
 | Workflow | Candidate run | GitHub status at recording |
 | --- | --- | --- |
 | Model tests A7 | [50097613851](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097613851) | In progress |
-| Simulators | [50097635485](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097635485) | Success |
-| OpenArm emulator | [50097657204](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097657204) | Success |
-| xacro lock reproduction | [50097678945](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097678945) | Success |
+| Simulators | [50097635485](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097635485) | MuJoCo: 175 passed and 2 XFAIL. Both models match the lock. Isaac was skipped because no GPU runner was available. |
+| OpenArm emulator | [50097657204](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097657204) | 61 passed, zero failed, BLOCKED or skipped. |
+| xacro lock reproduction | [50097678945](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097678945) | 35/35 entries reproduced. The altered-hash negative control was detected. |
+
+Other pinned-revision receipts from the same review:
+
+- Platform SW `19c62eb`: [SIL](https://github.com/openAMRobot/openamr-platform-sw/actions/runs/49166456104) and [docking](https://github.com/openAMRobot/openamr-platform-sw/actions/runs/49166456099) passed. Detailed counts were not reviewed.
+- Interfaces `50ed777`: [ROS 2 Jazzy](https://github.com/openAMRobot/openamrobot-interfaces/actions/runs/43719936844) passed.
+- Operator UI `1195aac`: [CI](https://github.com/openAMRobot/openamrobot-ui/actions/runs/49336305453) recorded 252 web tests passed, 50 ROS tests with 5 skipped and no errors or failures, and 54 route smoke tests passed. The external Markdown link check passed on attempt 2. Candidate link-loss evidence remains pending.
