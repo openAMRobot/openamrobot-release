@@ -369,13 +369,13 @@ R1 starts from zero. Keep every attempt and verdict. A BLOCKED start counts as a
 | Strict 4 | [50038129890](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038129890/attempts/1) | PASS. Both legs passed 8/8 on mission try 1, with zero BLOCKED starts. Retreat: 0.28223 / 0.28205 m. |
 | Strict 5 | [50038135479](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038135479/attempts/1) | PASS. Both legs passed 8/8 on mission try 1, with zero BLOCKED starts. Retreat: 0.27938 / 0.27932 m. |
 | Scene 1 | [50038141428](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038141428/attempts/1) | PASS on attempt 1. No rerun. 438 passed, zero failed, BLOCKED or skipped, and one XFAIL (#126). |
-| Scene 2 | [50038147803](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038147803/attempts/1) | CANCELLED in the GitHub concurrency queue. All six lanes were cancelled before any steps ran. The R1 scene result recorded FAIL (SCENE: cancelled). R1 disposition pending Alex's decision. |
+| Scene 2 | [50038147803](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038147803/attempts/1) | CANCELLED in the GitHub concurrency queue. All six lanes were cancelled before any steps ran. The R1 scene result recorded FAIL (SCENE: cancelled). Retained as a cancelled receipt outside the three completed passes. |
 | Scene 3 | [50038153587](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50038153587/attempts/1) | PASS on attempt 1. No rerun. 438 passed, zero failed, BLOCKED or skipped, and one XFAIL (#126). |
-| Scene 2 replacement | [50099356565](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50099356565/attempts/1) | Dispatched on frozen Upperbody and manifest. Verdict pending. |
+| Scene 2 replacement | [50099356565](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50099356565/attempts/1) | PASS on attempt 1. No rerun. 438 passed and one XFAIL (#126). |
 
-Scene 3 displaced Scene 2 from the per-lane queue. Keep the original receipt. Alex's decision on how it counts remains pending. Dispatch future scene runs one at a time, after all six lanes of the preceding run have started.
+Scene 3 displaced Scene 2 from the per-lane queue. Keep the original cancelled receipt. Before each new scene dispatch on the same ref, inspect the previous run's six initial lanes and wait until each is in progress or completed. Wait for any automatic Option 1 rerun to finish as well. If the queue state is uncertain, wait for the full workflow to finish.
 
-Mohamed's [first-attempt log review](https://github.com/openAMRobot/openamrobot-manifest/pull/30#issuecomment-7810791871) confirms all ten strict starts passed and all twelve executed scene lanes verified the frozen pins. The APT cleanup ran in the ten legs and twelve lanes without a Microsoft source or apt fetch error. The strict-start criterion is met. R1 remains pending Alex's decision on the cancelled scene and the three-pair criterion. These are simulation results.
+Mohamed's [first-attempt log review](https://github.com/openAMRobot/openamrobot-manifest/pull/30#issuecomment-7810791871) confirms all ten strict starts passed and all twelve executed scene lanes verified the frozen pins. The APT cleanup ran in the ten legs and twelve lanes without a Microsoft source or apt fetch error. The strict-start criterion is met. Alex accepted three completed regression passes. Strict dispatches 1, 2 and 3 pair with Scene 1, Scene 3 and the replacement on the same frozen inputs. The R1 criterion is met for this candidate. These are simulation results.
 
 ### Supporting workflows on the frozen Upperbody candidate
 
@@ -383,7 +383,7 @@ These runs support other qualification gates and are outside the R1 tally. Count
 
 | Workflow | Candidate run | GitHub status at recording |
 | --- | --- | --- |
-| Model tests A7 | [50097613851](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097613851) | In progress |
+| Model tests A7 | [50097613851](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097613851) | 302 discovered, 3 skipped, 299 executed, zero failed. |
 | Simulators | [50097635485](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097635485) | MuJoCo: 175 passed and 2 XFAIL. Both models match the lock. Isaac was skipped because no GPU runner was available. |
 | OpenArm emulator | [50097657204](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097657204) | 61 passed, zero failed, BLOCKED or skipped. |
 | xacro lock reproduction | [50097678945](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50097678945) | 35/35 entries reproduced. The altered-hash negative control was detected. |
@@ -393,3 +393,18 @@ Other pinned-revision receipts from the same review:
 - Platform SW `19c62eb`: [SIL](https://github.com/openAMRobot/openamr-platform-sw/actions/runs/49166456104) and [docking](https://github.com/openAMRobot/openamr-platform-sw/actions/runs/49166456099) passed. Detailed counts were not reviewed.
 - Interfaces `50ed777`: [ROS 2 Jazzy](https://github.com/openAMRobot/openamrobot-interfaces/actions/runs/43719936844) passed.
 - Operator UI `1195aac`: [CI](https://github.com/openAMRobot/openamrobot-ui/actions/runs/49336305453) recorded 252 web tests passed, 50 ROS tests with 5 skipped and no errors or failures, and 54 route smoke tests passed. The external Markdown link check passed on attempt 2. Candidate link-loss evidence remains pending.
+
+### R1?R8 decision matrix, 18 December
+
+| Criterion | Owner | Remaining work | Target | Evidence |
+| --- | --- | --- | --- | --- |
+| R1 Gazebo | Mohamed and Karthikeyan | Complete on the frozen snapshot. Assess affected reruns after any candidate change. | 18 Dec | [Replacement scene PASS](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/50099356565) and strict receipts above |
+| R2 Firmware Option A | Evans | Attach exact build and drive SIL evidence with evidence level. | Before release decision | [Platform SIL reference](https://github.com/openAMRobot/openamr-platform-sw/actions/runs/49166456104) |
+| R3 Firmware Option B | Evans | Attach exact build, measurement sheet and evidence level or obtain explicit deferral. | Before release decision | Firmware host and SIL rows in gate ledger |
+| R4 Operator UI link loss | Mohammad, Nikolai and Parth | Review targeted #111 backport, verify affected browser and ROS checks and rerun link loss on the candidate. C7 requires an accepted contract and evidence or explicit release disposition. | Owner ETA pending | [Candidate simulation receipt](https://github.com/openAMRobot/openamrobot-manifest/pull/30#issuecomment-7819951821), [UI coordination](https://github.com/openAMRobot/openamrobot-ui/pull/111#issuecomment-7827665886), [C7 contract proposal](https://github.com/openAMRobot/openamrobot-interfaces/issues/51) |
+| R5 Independent clean install | Nimish | Attach fresh-VM scripted rerun with exact export and result. Keep the failed full-inventory discovery receipt. | Before release decision | [Hosted profile install](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/50134298817) |
+| R6 Visible hold points | Evans, Anand and Alex | Verify all six hold points and owner rulings in the release notes. The 33 archive exclusions are packaging scope. | Before publication | [Qualification checklist](https://github.com/openAMRobot/openamrobot-release/pull/26) and [packaging #28](https://github.com/openAMRobot/openamrobot-release/pull/28) |
+| R7 Evidence per function | Karthikeyan and gate owners | Enter level, exact SHA, receipt and unverified scope per function. Keep incomplete entries Pending. Isaac GPU import failed and awaits fix or disposition. | Before release decision | [Isaac and UI candidate receipts](https://github.com/openAMRobot/openamrobot-manifest/pull/30#issuecomment-7819951821) |
+| R8 Honest counts | Karthikeyan and gate owners | Collect remaining exact-candidate counts, skips and failures. Confirm archive redistribution, confidentiality and licensing and obtain independent acceptance from Vignesh. | After candidate artifact and before publication | [RC.2 packaging run](https://github.com/openAMRobot/openamrobot-release/actions/runs/50107275813), supporting counts above |
+
+Manifest #30 landed at `881272233a821cf2e519cf28a3acff6da5f34792`. Its release inventory matches the R1 snapshot byte for byte. Alex approved carrying over the 33 exact-path exclusions for archive packaging. Preserve the public inventory and original references. If pins change, regenerate the source lock, check manifest parity and rebuild twice before recording the new ZIP SHA-256. The independent archive receipt must identify the resulting digest.
