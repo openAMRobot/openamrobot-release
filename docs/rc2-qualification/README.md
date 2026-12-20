@@ -410,3 +410,11 @@ Other pinned-revision receipts from the same review:
 Manifest #30 landed at `881272233a821cf2e519cf28a3acff6da5f34792`. Its release inventory matches the R1 snapshot byte for byte. Alex approved carrying over the 33 exact-path exclusions for archive packaging. Preserve the public inventory and original references. If pins change, regenerate the source lock, check manifest parity and rebuild twice before recording the new ZIP SHA-256. The independent archive receipt must identify the resulting digest.
 
 Hosted packaging attempt 2 passed manifest parity, two byte-identical builds, integrity for 3,448 files, and sidecar verification. [Candidate ZIP and sidecar](https://github.com/openAMRobot/openamrobot-release/actions/runs/50107275813/artifacts/17186421596). Source ZIP SHA-256: f77c5c04d96e3e5ee52ae97b54bfa72a586b56c8c9f2e3f4caec9a248f803727. Independent archive acceptance and redistribution, confidentiality and license review are pending.
+
+### Navigation gate on frozen Platform SW, 20 December
+
+The gate does not pass as written on Platform SW `19c62eb`. The [navigation report](https://github.com/openAMRobot/openamrobot-release/pull/26#issuecomment-7884374511) and [correction](https://github.com/openAMRobot/openamrobot-release/pull/26#issuecomment-7884614671) record simulation and CI evidence.
+
+- PB-NAV-01 through PB-NAV-03 pass. The three required station-alignment lanes verified that collision_monitor was the only publisher of /cmd_vel at the candidate pin. The non-required Fast DDS lane failed and remains tracked under Platform SW #197.
+- PB-NAV-06 has three passing local synthetic 50 Hz replay runs using the candidate EKF configuration. [Platform SW #263](https://github.com/openAMRobot/openamr-platform-sw/pull/263) adds the test. The 2.0 firmware rate and hardware behavior still lack evidence.
+- PB-NAV-04, PB-NAV-05, PB-NAV-07 and PB-NAV-08 remain unmet. Alex still needs to record the disposition for per-layer limits, the arm interlock, NAV-11/12/13 and simulated docking. The bench fixes under review are for main after RC.2.
