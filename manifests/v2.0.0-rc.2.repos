@@ -46,7 +46,7 @@ repositories:
   ui/openamrobot-ui:
     type: git
     url: https://github.com/openAMRobot/openamrobot-ui.git
-    version: 1195aacecc6ceec0e4cd6ca95b4fd5c79a88afd3
+    version: 5d4838e77eb76b62a9c24b30e20a6cd7d68daa4d
   docs/openamrobot-docs:
     type: git
     url: https://github.com/openAMRobot/openamrobot-docs.git
