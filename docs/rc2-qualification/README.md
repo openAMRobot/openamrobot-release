@@ -417,7 +417,7 @@ The gate does not pass as written on Platform SW `19c62eb`. The [navigation repo
 
 - PB-NAV-01 through PB-NAV-03 pass. The three required station-alignment lanes verified that collision_monitor was the only publisher of /cmd_vel at the candidate pin. The non-required Fast DDS lane failed and remains tracked under Platform SW #197.
 - PB-NAV-06 has three passing local synthetic 50 Hz replay runs using the candidate EKF configuration. [Platform SW #263](https://github.com/openAMRobot/openamr-platform-sw/pull/263) adds the test. The 2.0 firmware rate and hardware behavior still lack evidence.
-- PB-NAV-04, PB-NAV-05, PB-NAV-07 and PB-NAV-08 remain unmet. Alex still needs to record the disposition for per-layer limits, the arm interlock, NAV-11/12/13 and simulated docking. The bench fixes under review are for main after RC.2.
+- PB-NAV-04, PB-NAV-05, PB-NAV-07 and PB-NAV-08 remain unmet. See the 22 December disposition below for per-layer limits, the arm interlock, NAV-11/12/13 and simulated docking. The bench fixes under review are for main after RC.2.
 
 ### Independent RC.2 install and launch receipt
 
@@ -451,8 +451,22 @@ Publication is on hold until qualification is complete or outstanding features h
 | --- | --- | --- | --- |
 | UI repin and affected controls | Use the verified SHA only if Mohammad confirms it on Interfaces #51 by Tuesday evening, 22 December. Otherwise retain 5d4838e7 for the limited simulation package, disclose UI #127 and #128, and exclude goal replacement and saved-waypoint goal sending from the supported controls. Preserve the observed client failure and all eight platform refusals. | Mohammad and Nikolai for evidence, Karthikeyan for the pin | 22 December evening |
 | C7 autonomous goal cancellation | Deferred beyond RC.2 under Interfaces #51 and Platform #253. Retain the observed continued-goal result. | Mohammad and platform team | Review at 22 December checkpoint. Implementation date pending |
-| Unmet navigation, manipulation and firmware criteria | Keep recorded failures and blocked results. Alex must record explicit feature dispositions before publication. Owner receipts and follow-up dates belong here as confirmed. | Alex with Kunal, Om and Evans | Review at 22 December checkpoint |
+| Remaining manipulation and firmware dispositions | Keep recorded failures and blocked results. Alex must record explicit feature dispositions before publication. Owner receipts and follow-up dates belong here as confirmed. | Alex with Kunal, Om and Evans | Review at 22 December checkpoint |
 | Isaac simulation | Record the failed frozen-only import and the successful overlay import and USD checks. Physics validation remains open. | Manas and Mohammad | Review at 22 December checkpoint. Physics validation date pending |
 | Archive acceptance | Once Manifest #39 is reviewed and merged, sync Release #28, regenerate the source lock, rerun parity and build twice with byte comparison. Vignesh independently checks the exact ZIP and SHA-256, licensing, redistribution and confidentiality before publication. The 33 exclusions apply to packaging only. | Karthikeyan and Vignesh | After the final pin lands and before publication |
 
 Keep Platform SW 19c62eb and Upperbody a2426e0 frozen. The cancelled Scene 2 receipt remains outside the three completed R1 passes. The Tuesday checkpoint is for disposition and ownership tracking. It does not set implementation deadlines.
+
+### Navigation disposition, 22 December
+
+[Kunal relayed Alex's decision](https://github.com/openAMRobot/openamrobot-release/pull/26#issuecomment-7934116199). Platform SW stays at `19c62eb`.
+
+- PB-NAV-01 through 03: accepted as passed.
+- PB-NAV-04: known limitation. Against the 0.5 m/s ceiling and 1.5 m/s? deceleration target, Nav2 and the smoother report 0.20 m/s and 2.5 m/s?. Docking reports 0.10 m/s with no deceleration setting and bypasses the smoother. Gazebo DiffDrive reports 1.0 m/s and 0.5 m/s?. The ZLAC emulator reports 10.26 m/s and 20.53 m/s?, with ramp references unconfirmed. [Platform #172](https://github.com/openAMRobot/openamr-platform-sw/issues/172).
+- PB-NAV-05: deferred. Physical base motion with arms fitted requires the implemented interlock and fresh valid STOWED from both arms. Unknown, stale and CARRY inhibit motion, with no automatic resume. [Platform #234](https://github.com/openAMRobot/openamr-platform-sw/issues/234).
+- PB-NAV-06: synthetic EKF evidence only. Hardware rates remain unverified and [#263](https://github.com/openAMRobot/openamr-platform-sw/pull/263) awaits review.
+- PB-NAV-07: known limitations. Station approach can stop short and abort ([#201](https://github.com/openAMRobot/openamr-platform-sw/issues/201)). Corner clearance fell below target in about one in five launches, with a minimum of 0.061 m and no contact ([#203](https://github.com/openAMRobot/openamr-platform-sw/issues/203)). Drive resumed after an aborted cancel in three of twelve launches ([#207](https://github.com/openAMRobot/openamr-platform-sw/issues/207)). The #203 and #207 rates are from November RC.1 candidates. The frozen RC.2 strict Baseline 1 result is five of five.
+- PB-NAV-08: simulated docking remains a limitation. [Platform #249](https://github.com/openAMRobot/openamr-platform-sw/pull/249) follows normal review.
+- ENG-06 goal link loss: unmet on the candidate. Variant B remains tracked in [Interfaces #51](https://github.com/openAMRobot/openamrobot-interfaces/issues/51).
+
+Kunal tracks the bench fixes for January. The navigation gate has documented dispositions and remains short of a full pass.
