@@ -132,3 +132,5 @@ The draft runbook and gate checklist are in [docs/rc2-qualification](docs/rc2-qu
 17 December: recorded the frozen R1 inputs, rehearsal receipts and known Platform SW #253 limitation in the qualification ledger. R1 results remain pending.
 
 24 December: added the RC.2 release-note draft for the dated Gazebo snapshot, strict-mode behavior and hosted Digital Twin install evidence. Publication and archive acceptance are pending.
+
+24 December: added the four remaining Operator UI limitations to the RC.2 release-note draft.

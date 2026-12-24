@@ -476,3 +476,10 @@ Kunal tracks the bench fixes for January. The navigation gate has documented dis
 The Digital Twin installer uses the Gazebo builds tested for RC.2. If the current ROS apt index no longer carries them, it uses the dated ROS snapshot of **16 November 2026** for the Gazebo install step and removes the temporary apt source, signing key and preference afterward. The snapshot service retains dated snapshots for at least six months. If the tested builds are unavailable from both sources, the default installer warns before installing current builds, whose use with RC.2 remains unqualified. Strict mode stops with an error.
 
 Both hosted strict clean installs passed, with all 17 Gazebo package versions matching the 20 December baseline. This receipt covers the Digital Twin install and demos. [Manifest fix](https://github.com/openAMRobot/openamrobot-manifest/pull/41) ? [Hosted CI](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/51573822789) ? [Tracking issue](https://github.com/openAMRobot/openamrobot-manifest/issues/40)
+
+### RC.2 release-note draft ? known Operator UI limitations
+
+- After a page reload, sending a new navigation goal can replace the active goal without confirmation. [UI #136](https://github.com/openAMRobot/openamrobot-ui/issues/136)
+- After a long browser freeze, the Navigation card can show `Unknown` while the robot continues the goal.
+- If the UI connection drops during a navigation goal, the robot continues executing it and can finish it. [Interfaces #51](https://github.com/openAMRobot/openamrobot-interfaces/issues/51)
+- Goal counters, the event log and notifications can group several goals with the same result as one. [UI #137](https://github.com/openAMRobot/openamrobot-ui/issues/137)
