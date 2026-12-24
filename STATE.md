@@ -130,3 +130,5 @@ The draft runbook and gate checklist are in [docs/rc2-qualification](docs/rc2-qu
 9 December maintenance: confirmed UI #85 merged as `7347c2164ab04e379c7a38470f79d6fe80407d37` and is included in the working manifest UI pin `736c6c5bb446aafcb24045bd6e65a265dacb1437`; closed superseded manifest #22 without changing pins; linked the existing whole-archive inspection record from the published RC.1 release notes; and requested outstanding independent code-owner dispositions. All 13 RC.2 candidate gates remain Pending. No candidate evidence or acceptance is claimed by this maintenance.
 
 17 December: recorded the frozen R1 inputs, rehearsal receipts and known Platform SW #253 limitation in the qualification ledger. R1 results remain pending.
+
+24 December: added the RC.2 release-note draft for the dated Gazebo snapshot, strict-mode behavior and hosted Digital Twin install evidence. Publication and archive acceptance are pending.

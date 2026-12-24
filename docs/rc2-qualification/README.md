@@ -470,3 +470,9 @@ Keep Platform SW 19c62eb and Upperbody a2426e0 frozen. The cancelled Scene 2 rec
 - ENG-06 goal link loss: unmet on the candidate. Variant B remains tracked in [Interfaces #51](https://github.com/openAMRobot/openamrobot-interfaces/issues/51).
 
 Kunal tracks the bench fixes for January. The navigation gate has documented dispositions and remains short of a full pass.
+
+### RC.2 release-note draft ? Digital Twin installation
+
+The Digital Twin installer uses the Gazebo builds tested for RC.2. If the current ROS apt index no longer carries them, it uses the dated ROS snapshot of **16 November 2026** for the Gazebo install step and removes the temporary apt source, signing key and preference afterward. The snapshot service retains dated snapshots for at least six months. If the tested builds are unavailable from both sources, the default installer warns before installing current builds, whose use with RC.2 remains unqualified. Strict mode stops with an error.
+
+Both hosted strict clean installs passed, with all 17 Gazebo package versions matching the 20 December baseline. This receipt covers the Digital Twin install and demos. [Manifest fix](https://github.com/openAMRobot/openamrobot-manifest/pull/41) ? [Hosted CI](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/51573822789) ? [Tracking issue](https://github.com/openAMRobot/openamrobot-manifest/issues/40)
