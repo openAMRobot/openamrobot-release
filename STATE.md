@@ -134,3 +134,5 @@ The draft runbook and gate checklist are in [docs/rc2-qualification](docs/rc2-qu
 24 December: added the RC.2 release-note draft for the dated Gazebo snapshot, strict-mode behavior and hosted Digital Twin install evidence. Publication and archive acceptance are pending.
 
 24 December: added the four remaining Operator UI limitations to the RC.2 release-note draft.
+
+24 December: corrected the navigation units and UI pin disposition in the RC.2 draft. Recorded the third-machine SHA-256 match with both hosted archives. Independent archive acceptance remains pending.

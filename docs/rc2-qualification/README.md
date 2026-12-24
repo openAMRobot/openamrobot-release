@@ -1,6 +1,6 @@
 # RC.2 qualification and handoff
 
-The 18 December release decision uses evidence from the exact candidate. Keep the candidate ref or digest blank until frozen. Existing evidence in the gate checklist records prior runs. At the 16 December qualification freeze, record any feature without mandatory passing evidence for the release authority?s decision.
+The 18 December release decision uses evidence from the exact candidate. Keep the candidate ref or digest blank until frozen. Existing evidence in the gate checklist records prior runs. At the 16 December qualification freeze, record any feature without mandatory passing evidence for the release authority's decision.
 
 ## 11 December code freeze
 
@@ -44,25 +44,25 @@ Use [Manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30) 
 | Working manifest | Use [Manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30) at `c1c7be487d76118ecd03a91b84c6a5db0be5359b` for current regression planning. All 12 organization pins matched their default branches when checked on 9 December. Record the manifest SHA actually tested. After code freeze, accept a targeted pin change only with its reason and affected gate reruns. |
 | Upper Body runtime scope | Use the [accepted display defaults](https://github.com/openAMRobot/openamrobot-ui/pull/68#issuecomment-7443782991). Apply the plan's read-only fallback for release planning. Show unavailable telemetry as UNKNOWN and leave Operate off. Production bindings stay deferred pending accepted ArmStatus and [manipulation API](https://github.com/openAMRobot/openamrobot-interfaces/pull/36) contracts and candidate evidence. Code-owner review of the page remains a separate step. |
 | ROS setup fix | Keep [Upperbody #119](https://github.com/openAMRobot/openamr-upperbody-sw/pull/119) in the pre-freeze queue pending owner adoption. Close [#120](https://github.com/openAMRobot/openamr-upperbody-sw/pull/120) after #119 merges. |
-| Cleanup | Keep proposed closure dispositions open until the repository owner signs off and each entry links its replacement or tracking issue. Keep the seven individual decisions from open item 58 with their designated decision makers. For Platform FW #76?#82, [#85](https://github.com/openAMRobot/openamr-platform-fw/pull/85) contains the original heads in its history. Evans reviews retained scope before closure. |
+| Cleanup | Keep proposed closure dispositions open until the repository owner signs off and each entry links its replacement or tracking issue. Keep the seven individual decisions from open item 58 with their designated decision makers. For Platform FW #76–#82, [#85](https://github.com/openAMRobot/openamr-platform-fw/pull/85) contains the original heads in its history. Evans reviews retained scope before closure. |
 | Evidence accounting | Retain failed attempts alongside passing reruns. Keep the [Gazebo strict verdict](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154) and [SIL startup and Renode failures](https://github.com/openAMRobot/openamr-platform-sw/issues/221) outside the passing gate count until reviewed candidate evidence is available. The install gate stays pending until Nimish's receipt is attached. |
 
-## Release criteria R1?R8
+## Release criteria R1–R8
 
 Use the [13-gate checklist](gates.csv) for receipt locations. The crosswalk also identifies evidence that belongs in the release notes or applies across test gates. All candidate criteria are pending.
 
 | Criterion | Owner | Gate rows and evidence to attach |
 | --- | --- | --- |
-| R1 ? Gazebo regression | Twin integration lead | Gazebo. Attach three full regression receipts and the ledger of ten successful starts. If Alex approves an exception, record its scope, owner and date. |
-| R2 ? Firmware Option A | Electrical owner | Firmware host tests and Firmware SIL. Link the exact Option A build and drive SIL evidence. Record the evidence level agreed with the owner. |
-| R3 ? Firmware Option B | Electrical owner | Firmware host tests and Firmware SIL. Link the exact Option B build, the agreed evidence level and the FW-B1 measurement sheet. |
-| R4 ? UI link loss | UI lead | Operator UI. Link the exact-candidate browser and ROS logs for link loss, stale and UNKNOWN displays. |
-| R5 ? Independent clean install | Nimish | Independent clean install. Attach the 17 December clean-machine log and exact checkout export. |
-| R6 ? Visible hold points | Electrical owner and release authority | Hardware design and Documentation. Publish all six hardware hold points and open rulings with an owner in the release notes. |
-| R7 ? Evidence level per function | Release and QA lead | Documentation and Release decision. Publish the evidence level (L0?L5), revision, receipt link and unverified scope for each function. |
-| R8 ? Honest counts | Release and QA lead | Applies to all test gates. ENG-07 aggregates exact-candidate results with nonzero test counts and distinguishes PASS, FAIL, SKIP and BLOCKED. |
+| R1 — Gazebo regression | Twin integration lead | Gazebo. Attach three full regression receipts and the ledger of ten successful starts. If Alex approves an exception, record its scope, owner and date. |
+| R2 — Firmware Option A | Electrical owner | Firmware host tests and Firmware SIL. Link the exact Option A build and drive SIL evidence. Record the evidence level agreed with the owner. |
+| R3 — Firmware Option B | Electrical owner | Firmware host tests and Firmware SIL. Link the exact Option B build, the agreed evidence level and the FW-B1 measurement sheet. |
+| R4 — UI link loss | UI lead | Operator UI. Link the exact-candidate browser and ROS logs for link loss, stale and UNKNOWN displays. |
+| R5 — Independent clean install | Nimish | Independent clean install. Attach the 17 December clean-machine log and exact checkout export. |
+| R6 — Visible hold points | Electrical owner and release authority | Hardware design and Documentation. Publish all six hardware hold points and open rulings with an owner in the release notes. |
+| R7 — Evidence level per function | Release and QA lead | Documentation and Release decision. Publish the evidence level (L0–L5), revision, receipt link and unverified scope for each function. |
+| R8 — Honest counts | Release and QA lead | Applies to all test gates. ENG-07 aggregates exact-candidate results with nonzero test counts and distinguishes PASS, FAIL, SKIP and BLOCKED. |
 
-Navigation, Manipulation, MuJoCo and Isaac Sim, Regression and freeze, and Whole archive retain their own gate criteria and receipts. The release authority reviews those receipts alongside R1?R8 before the final decision.
+Navigation, Manipulation, MuJoCo and Isaac Sim, Regression and freeze, and Whole archive retain their own gate criteria and receipts. The release authority reviews those receipts alongside R1–R8 before the final decision.
 
 ### R1 Gazebo evidence ledger
 
@@ -122,7 +122,7 @@ The [Digital Twin media page](https://github.com/openAMRobot/openamrobot-docs/bl
 
 At freeze, the regression lead records the exact candidate and mandatory test receipts in the gate checklist. Each owner links their receipt at the location named in the checklist. Send missing mandatory evidence and the affected feature to the release authority for an explicit deferral decision.
 
-## 17?18 December receipt handoff
+## 17–18 December receipt handoff
 
 | Receipt | Required contents |
 | --- | --- |
@@ -355,7 +355,7 @@ Freeze recorded **2026-12-17 11:04:00 UTC** (12:04:00 CET).
 
 R1 starts from zero. Keep every attempt and verdict. A BLOCKED start counts as a failure. The approved scene-only exception allows one rerun for a qualifying #201/#207 result on the same candidate, with both attempts retained.
 
-### Draft RC.2 release notes ? known platform issue
+### Draft RC.2 release notes — known platform issue
 
 - [Platform SW #253](https://github.com/openAMRobot/openamr-platform-sw/issues/253). A Stop during the forward stage of the retreat stops the base at once, but the goal is not cancelled. It ends ABORTED after about 12 s, and Resume is refused until then. Kunal observed the base come to rest within 0.25 s and 15 mm in three candidate runs on Upperbody `a2426e0` and Platform SW `19c62eb`. The fix is deferred until after RC.2 alongside the link-loss change.
 
@@ -394,7 +394,7 @@ Other pinned-revision receipts from the same review:
 - Interfaces `50ed777`: [ROS 2 Jazzy](https://github.com/openAMRobot/openamrobot-interfaces/actions/runs/43719936844) passed.
 - Operator UI `1195aac`: [CI](https://github.com/openAMRobot/openamrobot-ui/actions/runs/49336305453) recorded 252 web tests passed, 50 ROS tests with 5 skipped and no errors or failures, and 54 route smoke tests passed. The external Markdown link check passed on attempt 2. Candidate link-loss evidence remains pending.
 
-### R1?R8 decision matrix, 18 December
+### R1–R8 decision matrix, 18 December
 
 | Criterion | Owner | Remaining work | Target | Evidence |
 | --- | --- | --- | --- | --- |
@@ -449,11 +449,11 @@ Publication is on hold until qualification is complete or outstanding features h
 
 | Item | Disposition | Owner | Follow-up checkpoint |
 | --- | --- | --- | --- |
-| UI repin and affected controls | Use the verified SHA only if Mohammad confirms it on Interfaces #51 by Tuesday evening, 22 December. Otherwise retain 5d4838e7 for the limited simulation package, disclose UI #127 and #128, and exclude goal replacement and saved-waypoint goal sending from the supported controls. Preserve the observed client failure and all eight platform refusals. | Mohammad and Nikolai for evidence, Karthikeyan for the pin | 22 December evening |
+| UI repin and affected controls | [Manifest #39](https://github.com/openAMRobot/openamrobot-manifest/pull/39) merged the [confirmed UI SHA](https://github.com/openAMRobot/openamrobot-interfaces/issues/51#issuecomment-7959498412) `283169cc802b20c91a1f00d1880d572fded68d73`. This pin fixes UI #127 and #128, so the proposed exclusions for goal replacement and saved-waypoint goal sending based on those issues do not apply. Retain the four UI limitations below and the historical Check C failure with all eight platform refusals. | Mohammad and Nikolai for evidence, Karthikeyan for the pin | Confirmed and merged |
 | C7 autonomous goal cancellation | Deferred beyond RC.2 under Interfaces #51 and Platform #253. Retain the observed continued-goal result. | Mohammad and platform team | Review at 22 December checkpoint. Implementation date pending |
 | Remaining manipulation and firmware dispositions | Keep recorded failures and blocked results. Alex must record explicit feature dispositions before publication. Owner receipts and follow-up dates belong here as confirmed. | Alex with Kunal, Om and Evans | Review at 22 December checkpoint |
 | Isaac simulation | Record the failed frozen-only import and the successful overlay import and USD checks. Physics validation remains open. | Manas and Mohammad | Review at 22 December checkpoint. Physics validation date pending |
-| Archive acceptance | Once Manifest #39 is reviewed and merged, sync Release #28, regenerate the source lock, rerun parity and build twice with byte comparison. Vignesh independently checks the exact ZIP and SHA-256, licensing, redistribution and confidentiality before publication. The 33 exclusions apply to packaging only. | Karthikeyan and Vignesh | After the final pin lands and before publication |
+| Archive acceptance | Release #28 is synced, source lock and parity checks passed, and both hosted builds match the third-machine receipt below. Vignesh's independent checks of the exact ZIP, SHA-256, licensing, redistribution and confidentiality are pending. The 33 exclusions apply to packaging only. | Karthikeyan and Vignesh | Before publication |
 
 Keep Platform SW 19c62eb and Upperbody a2426e0 frozen. The cancelled Scene 2 receipt remains outside the three completed R1 passes. The Tuesday checkpoint is for disposition and ownership tracking. It does not set implementation deadlines.
 
@@ -462,7 +462,7 @@ Keep Platform SW 19c62eb and Upperbody a2426e0 frozen. The cancelled Scene 2 rec
 [Kunal relayed Alex's decision](https://github.com/openAMRobot/openamrobot-release/pull/26#issuecomment-7934116199). Platform SW stays at `19c62eb`.
 
 - PB-NAV-01 through 03: accepted as passed.
-- PB-NAV-04: known limitation. Against the 0.5 m/s ceiling and 1.5 m/s? deceleration target, Nav2 and the smoother report 0.20 m/s and 2.5 m/s?. Docking reports 0.10 m/s with no deceleration setting and bypasses the smoother. Gazebo DiffDrive reports 1.0 m/s and 0.5 m/s?. The ZLAC emulator reports 10.26 m/s and 20.53 m/s?, with ramp references unconfirmed. [Platform #172](https://github.com/openAMRobot/openamr-platform-sw/issues/172).
+- PB-NAV-04: known limitation. Against the 0.5 m/s ceiling and 1.5 m/s² deceleration target, Nav2 and the smoother report 0.20 m/s and 2.5 m/s². Docking reports 0.10 m/s with no deceleration setting and bypasses the smoother. Gazebo DiffDrive reports 1.0 m/s and 0.5 m/s². The ZLAC emulator reports 10.26 m/s and 20.53 m/s², with ramp references unconfirmed. [Platform #172](https://github.com/openAMRobot/openamr-platform-sw/issues/172).
 - PB-NAV-05: deferred. Physical base motion with arms fitted requires the implemented interlock and fresh valid STOWED from both arms. Unknown, stale and CARRY inhibit motion, with no automatic resume. [Platform #234](https://github.com/openAMRobot/openamr-platform-sw/issues/234).
 - PB-NAV-06: synthetic EKF evidence only. Hardware rates remain unverified and [#263](https://github.com/openAMRobot/openamr-platform-sw/pull/263) awaits review.
 - PB-NAV-07: known limitations. Station approach can stop short and abort ([#201](https://github.com/openAMRobot/openamr-platform-sw/issues/201)). Corner clearance fell below target in about one in five launches, with a minimum of 0.061 m and no contact ([#203](https://github.com/openAMRobot/openamr-platform-sw/issues/203)). Drive resumed after an aborted cancel in three of twelve launches ([#207](https://github.com/openAMRobot/openamr-platform-sw/issues/207)). The #203 and #207 rates are from November RC.1 candidates. The frozen RC.2 strict Baseline 1 result is five of five.
@@ -471,15 +471,23 @@ Keep Platform SW 19c62eb and Upperbody a2426e0 frozen. The cancelled Scene 2 rec
 
 Kunal tracks the bench fixes for January. The navigation gate has documented dispositions and remains short of a full pass.
 
-### RC.2 release-note draft ? Digital Twin installation
+### RC.2 release-note draft — Digital Twin installation
 
 The Digital Twin installer uses the Gazebo builds tested for RC.2. If the current ROS apt index no longer carries them, it uses the dated ROS snapshot of **16 November 2026** for the Gazebo install step and removes the temporary apt source, signing key and preference afterward. The snapshot service retains dated snapshots for at least six months. If the tested builds are unavailable from both sources, the default installer warns before installing current builds, whose use with RC.2 remains unqualified. Strict mode stops with an error.
 
-Both hosted strict clean installs passed, with all 17 Gazebo package versions matching the 20 December baseline. This receipt covers the Digital Twin install and demos. [Manifest fix](https://github.com/openAMRobot/openamrobot-manifest/pull/41) ? [Hosted CI](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/51573822789) ? [Tracking issue](https://github.com/openAMRobot/openamrobot-manifest/issues/40)
+Both hosted strict clean installs passed, with all 17 Gazebo package versions matching the 20 December baseline. This receipt covers the Digital Twin install and demos. [Manifest fix](https://github.com/openAMRobot/openamrobot-manifest/pull/41) — [Hosted CI](https://github.com/openAMRobot/openamrobot-manifest/actions/runs/51573822789) — [Tracking issue](https://github.com/openAMRobot/openamrobot-manifest/issues/40)
 
-### RC.2 release-note draft ? known Operator UI limitations
+### RC.2 release-note draft — known Operator UI limitations
 
 - After a page reload, sending a new navigation goal can replace the active goal without confirmation. [UI #136](https://github.com/openAMRobot/openamrobot-ui/issues/136)
 - After a long browser freeze, the Navigation card can show `Unknown` while the robot continues the goal.
 - If the UI connection drops during a navigation goal, the robot continues executing it and can finish it. [Interfaces #51](https://github.com/openAMRobot/openamrobot-interfaces/issues/51)
 - Goal counters, the event log and notifications can group several goals with the same result as one. [UI #137](https://github.com/openAMRobot/openamrobot-ui/issues/137)
+
+### RC.2 candidate archive reproducibility receipt
+
+Release #28 at `6faf0f949d40b835ebb64d689f57c8875f3ac86a` matches Manifest main at `52ac8f3fe0a8253654a8bff381a5fa369ff7ad24`. Both [hosted builds](https://github.com/openAMRobot/openamrobot-release/actions/runs/51625487770) passed manifest parity, archive validation and byte comparison. The [third build on another machine](https://github.com/openAMRobot/openamrobot-manifest/issues/40#issuecomment-8045689166) fetched all 14 pinned sources again and verified 3,461 files. Its SHA-256 exactly matches both hosted sidecars:
+
+`2071c274fca173a577d057e2d8aff3771aae32b01901ce2866e04813e04abec6`
+
+The [hosted candidate ZIP and sidecar](https://github.com/openAMRobot/openamrobot-release/actions/runs/51625487770/artifacts/17782724658) await Vignesh's independent acceptance. The third-machine review identified nine internal Drive references to disposition and left redistribution rights for CAD, pictures and image-only drawings unverified.
