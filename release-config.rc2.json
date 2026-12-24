@@ -5,7 +5,7 @@
     "status": "candidate snapshot; not release acceptance"
   },
   "manifest": "manifests/v2.0.0-rc.2.repos",
-  "manifest_sha256": "206cd09ec898a36923647e28c1d4c9308e29d9c483397d4ff4cd0d5e46acc97a",
+  "manifest_sha256": "b17ba9d39c920d8b38fabfda230e9350279b716ccadc42bbf9c61576894840ac",
   "sources": {
     "src/openamrobot-interfaces": "2774943993a39181bf4d721001f08d345e3984bc865b1ae76650b32bb07d7725",
     "src/openamrobot-comm": "95514e6afe1bd53313ddcaad4723305d1536a9ebf03e0bc12834f56d918622f1",
@@ -17,7 +17,7 @@
     "firmware/openamr-upperbody-fw": "a60796a47d6ebcf59100f158d938da7f596e76267164acfa8844d7c626d170d0",
     "hardware/openamr-platform-hw": "8f2b0805b333f0050f293b60db81cb23eeacba20c429f259f05309eab30e3d29",
     "hardware/openamr-upperbody-hw": "d5e01e384b6b607eb1ff2ab89622040b3e8e5e06bcf3d6b45013f0f878dd1b6f",
-    "ui/openamrobot-ui": "6d6a9afc62924fce0cb36b562e01488898efeef3087792c87b4b80b04db158b5",
+    "ui/openamrobot-ui": "85a2358338b641dc672a85cd7e865c32e1ccf32bdf3204f79afaf747c329e7f9",
     "docs/openamrobot-docs": "9cd2c4e2e45e1ee0ffe9ee1cbcaa21ce9df908ac9bf3217014c85ec2de5cc6a6",
     "src/sllidar_ros2": "970b3978319bd95318d1d074de931d75283b36e96982d5c07cd59f43ac934bb7",
     "src/micro_ros_agent": "81c1ff84991841682efd4beab8fe826b9164a3527c24a10d257d2e6fce18bc55"
