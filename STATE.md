@@ -136,3 +136,5 @@ The draft runbook and gate checklist are in [docs/rc2-qualification](docs/rc2-qu
 24 December: added the four remaining Operator UI limitations to the RC.2 release-note draft.
 
 24 December: corrected the navigation units and UI pin disposition in the RC.2 draft. Recorded the third-machine SHA-256 match with both hosted archives. Independent archive acceptance remains pending.
+
+25 December: updated all 13 RC.2 gate dispositions and added the publication sheet with the verified hosted candidate digest and outstanding owner receipts.
