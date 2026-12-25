@@ -56,7 +56,10 @@
       "datasheets/ZLTech/wheel_ZLLG80ASM250/ZLLG80ASM250-L-B2 V1.01 double-shaft.STEP",
       "datasheets/ZLTech/wheel_ZLLG80ASM250/ZLLG80ASM250-L-B2 V1.01 double-shaft.dwg",
       "datasheets/ZLTech/wheel_ZLLG80ASM250/ZLLG80ASM250-L-B2 V1.01 double-shaft.pdf",
-      "mechanical/cad/SW17_3D_model/MMP.00.00.00.000_Multipurpose_mobile_platform.zip"
+      "mechanical/cad/Full_assembly_STEP/MMP.00.00.00.000_full_assembly.STEP.zip",
+      "mechanical/cad/SW17_3D_model/MMP.00.00.00.000_Multipurpose_mobile_platform.zip",
+      "mechanical/cad/production_files/MMP.03.00.00.000 Wheel assembly.SLDASM",
+      "mechanical/cad/production_files/MMP.03.00.00.000 Wheel assembly.STEP"
     ]
   }
 }
