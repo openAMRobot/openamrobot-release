@@ -1,0 +1,61 @@
+# OpenAMRobot v2.0.0-rc.2 qualification draft, updated 2026-12-15.
+# Platform SW 19c62eb is selected for RC.2; platform-sw #241 is outside this candidate.
+# Five repository pins await owner confirmation; see manifest PR #30.
+# R1 qualification inputs frozen for the 2026-12-17 dispatches.
+repositories:
+  src/openamrobot-interfaces:
+    type: git
+    url: https://github.com/openAMRobot/openamrobot-interfaces.git
+    version: 50ed777be7990edbd3465f33fd97a158e7e3b88b
+  src/openamrobot-comm:
+    type: git
+    url: https://github.com/openAMRobot/openamrobot-comm.git
+    version: a332dccf4259b1d28be84649e92cef231b21c518
+  src/openamrobot-manipulation:
+    type: git
+    url: https://github.com/openAMRobot/openamrobot-manipulation.git
+    version: 13565a5ab7994a1be60f56587d5632a932970959
+  src/openamr-platform-sw:
+    type: git
+    url: https://github.com/openAMRobot/openamr-platform-sw.git
+    version: 19c62eb7dc374c442bcc93a541002bb460cce206
+  src/openamr-upperbody-sw:
+    type: git
+    url: https://github.com/openAMRobot/openamr-upperbody-sw.git
+    version: a2426e0a5fd5e08362baad5b843b7c3b72cf1c21
+  src/openamrobot-embodied-ai:
+    type: git
+    url: https://github.com/openAMRobot/openamrobot-embodied-ai.git
+    version: 5a08ccdea99f1d6c82ca1de44ca0f9562bc9b05d
+  firmware/openamr-platform-fw:
+    type: git
+    url: https://github.com/openAMRobot/openamr-platform-fw.git
+    version: bb03151de1bd174d293dde6e0b1de2c4cce9da1c
+  firmware/openamr-upperbody-fw:
+    type: git
+    url: https://github.com/openAMRobot/openamr-upperbody-fw.git
+    version: 8f60a4e0d7660f61f5b067208437a6170220de46
+  hardware/openamr-platform-hw:
+    type: git
+    url: https://github.com/openAMRobot/openamr-platform-hw.git
+    version: 54ebd606e50236dd448776f159b2a7448c95406f
+  hardware/openamr-upperbody-hw:
+    type: git
+    url: https://github.com/openAMRobot/openamr-upperbody-hw.git
+    version: 464e3bc8c1a3c8a65776c49f6a6345408d74e042
+  ui/openamrobot-ui:
+    type: git
+    url: https://github.com/openAMRobot/openamrobot-ui.git
+    version: 283169cc802b20c91a1f00d1880d572fded68d73
+  docs/openamrobot-docs:
+    type: git
+    url: https://github.com/openAMRobot/openamrobot-docs.git
+    version: 99626e0605d78cef385139f56b29bb2df32bb2ad
+  src/sllidar_ros2:
+    type: git
+    url: https://github.com/Slamtec/sllidar_ros2.git
+    version: 34300099fadfc772965962dec837bf436706188f
+  src/micro_ros_agent:
+    type: git
+    url: https://github.com/micro-ROS/micro-ROS-Agent.git
+    version: 7c932329ad5591ef23942ef1962534258c16b000
