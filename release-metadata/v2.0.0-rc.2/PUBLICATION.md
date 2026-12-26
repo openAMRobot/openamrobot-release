@@ -19,9 +19,9 @@ Target 26 December 2026. Scope is software and simulation. Alex's conditional GO
 | Check | Owner | Status and evidence |
 | --- | --- | --- |
 | Exact UI candidate and link-loss tests | Mohammad, Nikolai, Parth | Accepted with four known limitations. [CI](https://github.com/openAMRobot/openamrobot-ui/actions/runs/51701533951) passed on the test merge into the pinned commit. |
-| Independent clean install | Nimish | [PASS for strict bootstrap and launch](https://github.com/openAMRobot/openamrobot-release/pull/26#issuecomment-8073129732) on a fresh VM at Manifest `52ac8f3`. Scenarios not run in this receipt. |
+| Independent clean install | Nimish | [PASS for strict bootstrap and launch](https://github.com/openAMRobot/openamrobot-release/pull/26#issuecomment-8073129732) on a fresh VM at Manifest `52ac8f3`. A separate [scn01_drive run passed](https://github.com/openAMRobot/openamrobot-release/pull/26#issuecomment-8074251673) on the same VM and install. |
 | Archive reproducibility | Karthikeyan | PASS. Both hosted sidecars match the expected digest above. |
-| Independent archive acceptance | Vignesh | Pending his receipt for the exact ZIP and digest, including redistribution, licensing and confidentiality. |
+| Independent archive acceptance | Nimish | Pending his receipt for the exact ZIP and digest, including redistribution, licensing and confidentiality. |
 | Final release notes and hold points | Anand, Karthikeyan, Evans, Alex | Pending final [Docs #154](https://github.com/openAMRobot/openamrobot-docs/pull/154) and agreement on the six hardware hold points. |
 | Software-lead recommendation | Mohammad | Pending his recommendation in [Release #26](https://github.com/openAMRobot/openamrobot-release/pull/26). |
 | Tag and publish | Alex and Karthikeyan | Pending completion of the conditional GO items. |
