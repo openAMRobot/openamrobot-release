@@ -29,3 +29,7 @@ Target 26 December 2026. Scope is software and simulation. Alex's conditional GO
 See the [gate ledger](../../docs/rc2-qualification/gates.csv) and [handoff](https://github.com/openAMRobot/openamrobot-manifest/issues/43) for scope and deferrals.
 
 Before publishing, verify the downloaded sidecar with `sha256sum -c OpenAMRobot-v2.0.0-rc.2-source.zip.sha256`, compare it to the digest above, and use that ZIP and sidecar with the final notes for the GitHub pre-release. Record the tag commit and public release link in Release #26. A component pin change requires a new release-owner decision.
+
+## Tag preparation
+
+Tag name: `v2.0.0-rc.2`. Use the release commit on `openamrobot-release/main` after packaging PR #28 lands. Verify that the commit contains the same RC.2 manifest, source lock and exclusion list as the accepted packaging head `259b93f`, and that its archive digest matches the accepted value above. Record that commit SHA as the tag target. The tag is prepared for creation once the publication checks above are complete.
