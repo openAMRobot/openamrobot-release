@@ -60,6 +60,9 @@
       "mechanical/cad/SW17_3D_model/MMP.00.00.00.000_Multipurpose_mobile_platform.zip",
       "mechanical/cad/production_files/MMP.03.00.00.000 Wheel assembly.SLDASM",
       "mechanical/cad/production_files/MMP.03.00.00.000 Wheel assembly.STEP"
+    ],
+    "ui/openamrobot-ui": [
+      "web/src/assets/temp/camera.png"
     ]
   }
 }
