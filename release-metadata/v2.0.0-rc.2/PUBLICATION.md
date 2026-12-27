@@ -23,7 +23,7 @@ Target 26 December 2026. Scope is software and simulation. Alex's conditional GO
 | Archive reproducibility | Karthikeyan | PASS. Both hosted sidecars match the expected digest above. |
 | Independent archive acceptance | Nimish | [PASS: accepted the rebuilt ZIP and exact digest](https://github.com/openAMRobot/openamrobot-release/pull/26#issuecomment-8103676929). The repeat check verified 3,457 files and confirmed the camera image was the only payload removal. |
 | Final release notes and hold points | Anand, Karthikeyan, Evans, Alex | Pending final [Docs #154](https://github.com/openAMRobot/openamrobot-docs/pull/154) and agreement on the six hardware hold points. |
-| Software-lead recommendation | Mohammad | Pending his recommendation in [Release #26](https://github.com/openAMRobot/openamrobot-release/pull/26). |
+| Software-lead recommendation | Mohammad | Recommendation received per the software-lead handoff. Release discussion in [Release #26](https://github.com/openAMRobot/openamrobot-release/pull/26). |
 | Tag and publish | Alex and Karthikeyan | Pending completion of the conditional GO items. |
 
 See the [gate ledger](../../docs/rc2-qualification/gates.csv) and [handoff](https://github.com/openAMRobot/openamrobot-manifest/issues/43) for scope and deferrals.
