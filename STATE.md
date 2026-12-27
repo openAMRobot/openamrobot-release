@@ -110,3 +110,5 @@ candidate artifacts remain success-only. No source pins or checksums change.
 Checkout pins are consistent at v4.4.0; action comments record exact versions.
 Explicit Bash/pipefail rationale documented; always-run diagnostics and
 success-only candidate uploads retained. Source pins and lock unchanged.
+
+24 December: synchronized the RC.2 packaging manifest and regenerated its source lock from Manifest main at `52ac8f3`. Only the UI pin and its source checksum changed. The 33 approved exact-path exclusions carry over. Independent archive acceptance and publication are pending.
