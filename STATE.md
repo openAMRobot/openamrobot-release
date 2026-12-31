@@ -100,6 +100,18 @@ Legacy CAD exclusion, 28 Nov 2026: #21 merged as `2ad1614` (archive `27ac1ff3...
 
 Adds a short "Join the team" box near the top of README.md (QA, DevOps and releases track, good first issues, links to botshare.ai/contribute and the contributing guide). Documentation only; no code, dependency or CI change.
 
+CI hardening follow-up (2026-10-31): remaining third-party action tags in
+the candidate and legacy build workflows are replaced by verified commit
+SHAs. Build/test command output is retained by an always-run diagnostics
+upload. Bash pipefail preserves command failures through tee. Successful
+candidate artifacts remain success-only. No source pins or checksums change.
+
+2026-11-25: CI hardening rebased onto main 438acdf after builder #12 merged.
+Checkout pins are consistent at v4.4.0; action comments record exact versions.
+Explicit Bash/pipefail rationale documented; always-run diagnostics and
+success-only candidate uploads retained. Source pins and lock unchanged.
+
+24 December: synchronized the RC.2 packaging manifest and regenerated its source lock from Manifest main at `52ac8f3`. Only the UI pin and its source checksum changed. The 33 approved exact-path exclusions carry over. Independent archive acceptance and publication are pending.
 
 ## Proposed harness rollout step (a), issue #11 (28 November 2026)
 
@@ -113,3 +125,5 @@ ruleset changes each need the preceding reviewed stage merged and its evidence.
 Interfaces pilot acceptance by both CI and release owners is required before other
 repositories enable harness_warn or harness_checks. No exception or approval is invented.
 Issue #11 stays open until the staged rollout and required checks have been exercised.
+
+31 December 2026: refreshed this proposal against main at 0f3a9d8.
