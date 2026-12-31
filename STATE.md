@@ -111,6 +111,8 @@ Checkout pins are consistent at v4.4.0; action comments record exact versions.
 Explicit Bash/pipefail rationale documented; always-run diagnostics and
 success-only candidate uploads retained. Source pins and lock unchanged.
 
+24 December: synchronized the RC.2 packaging manifest and regenerated its source lock from Manifest main at `52ac8f3`. Only the UI pin and its source checksum changed. The 33 approved exact-path exclusions carry over. Independent archive acceptance and publication are pending.
+
 ## Issue #10: historical compute scope (28 November 2026)
 
 The legacy v0.0.1 release notes now label Raspberry Pi 5 / Teensy
